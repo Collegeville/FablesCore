@@ -1109,9 +1109,12 @@
       root.scrollTo({ top: 0 });
     }
 
-    // A first-visit card for a tab, shown once with a "Got it" button.
+    // A first-visit card for a tab, shown once with a "Got it" button. A game may supply its own
+    // (`intro: { today, unlimited }`); otherwise Today's card is the game's "How to play" help.
+    // `intro: false` turns them off.
     function intro(tab) {
-      const content = options.intro?.[tab];
+      const fallback = tab === 'today' && game.help ? `${game.help}<p class="fables-notice">This is always under Help.</p>` : null;
+      const content = options.intro === false ? null : options.intro ? options.intro[tab] : fallback;
       if (!content || store.loadState(`__intro:${tab}`)) return null;
       const card = h('section', { class: 'fables-intro', 'aria-label': 'How to play' },
         typeof content === 'string' ? h('div', { html: content }) : content,

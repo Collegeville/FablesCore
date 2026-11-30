@@ -209,7 +209,7 @@ Passed to `Fables.start` alongside `render` and `check`. Each gets `{ store, rec
 
 | Hook | Where it shows |
 | --- | --- |
-| `intro: { today, unlimited }` | A first-visit card on that tab, with **Got it** (HTML text or elements) |
+| `intro: { today, unlimited }` or `intro: false` | A first-visit card on that tab, with **Got it** (HTML text or elements). Without it, Today's card is the game's `help` text; `false` shows none |
 | `stats(ctx)` | Extra sections on Stats (DataFables: points, this week, skills) |
 | `help(ctx)` | Extra sections on Help (DataFables: difficulty log, export and import, reminder) |
 | `resultNote(puzzle, { solved, track, set, screen })` | Extra lines in the result, under the verdict. Called for the finished puzzle (`screen: 'puzzle'`) and the results screen (`'results'`, where the board is not on screen, and where `puzzle` is the last part of a multi-part day) |
