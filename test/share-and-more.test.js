@@ -33,10 +33,20 @@ test('shares never contain the answer or the puzzle content', () => {
   assert.ok(!text.includes('answer') && !/\b6\b/.test(text.split('\n').slice(1).join('')));
 });
 
-test('feedback links carry the puzzle ID and number', () => {
-  assert.equal(F.feedbackLink('https://x.test/new?title=Puzzle {id} ({serial})', daily, 'daily'),
-    'https://x.test/new?title=Puzzle ex-d-0012 (%2312)');
+test('feedback links carry the puzzle ID and number, and prefill the game and versions', () => {
+  const url = F.feedbackLink('https://x.test/new?title=Puzzle {id} ({serial})', daily, 'daily', { game: 'ExampleFables', version: '2026.11.30.2', puzzleVersion: 3 });
+  assert.ok(url.startsWith('https://x.test/new?title=Puzzle ex-d-0012 (%2312)&body='));
+  const body = decodeURIComponent(url.split('body=')[1]);
+  assert.match(body, /^Game: ExampleFables \(version 2026\.11\.30\.2\)\nPuzzle: ex-d-0012 \(#12\), version 3\n/);
+  assert.match(decodeURIComponent(F.feedbackLink('https://x.test/new', { id: 'ex-u-4', serial: 4 }, 'unlimited').split('body=')[1]), /Puzzle: ex-u-4 \(U-4, Unlimited\), version 1/);
+  assert.equal(F.feedbackLink('https://x.test/new?body=mine', daily, 'daily'), 'https://x.test/new?body=mine', "a game's own body is kept");
   assert.equal(F.feedbackLink('', daily, 'daily'), '');
+});
+
+test('a game missing a required setting is caught', () => {
+  assert.deepEqual(F.missingSettings({ id: 'g', name: 'G', url: 'https://x.test/', feedbackUrl: 'https://x.test/new' }), []);
+  assert.deepEqual(F.missingSettings({ id: 'g', name: 'G', url: 'https://x.test/' }), ['feedbackUrl']);
+  assert.deepEqual(F.missingSettings({ name: ' ' }), ['id', 'name', 'url', 'feedbackUrl']);
 });
 
 test('difficulty is a weighted sum of a game’s own inputs, with a player-data hook', () => {
