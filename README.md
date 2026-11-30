@@ -195,7 +195,7 @@ Puzzles from a provider are checked one at a time as they load, with the same ru
 | `weeklyRamp: false` | For a game without the Monday-to-Saturday ramp yet: no Sunday-capstone or climb rules, and the kicker shows just the weekday |
 | `weeklyRamp: { from: 'YYYY-MM-DD' }` | The ramp starts on that Monday; earlier days are treated as `weeklyRamp: false`. For a game that adds the ramp after it has players |
 | `updates: false` or `{ every, idle }` | Turns off the check for a new day or release, or changes how often it looks and how long without input counts as idle (milliseconds; the defaults are five minutes and two) |
-| `archive: { days: 60 }` | Adds an **Archive** tab listing past days. A past day opens with `?archive=YYYY-MM-DD` as practice: it is recorded, but never changes the streak |
+| `archive: { days: 60 }` or `archive: false` | The **Archive** tab, on by default, lists the last 60 past days (or `days`). A past day opens with `?archive=YYYY-MM-DD` as practice: it is recorded, but never changes the streak. `false` turns it off |
 | `author: 'Your Name'` | The name in the footer's copyright notice (`game` setting). Defaults to Michael A. Heroux, so only a game by someone else needs it |
 | `levelLabels: { 1: 'Monday', … }` | Names for levels in the Unlimited picker and the kicker (`game` setting) |
 | `unlimitedGenerator: { levels, levelOf, idOf, serialOf, make }` | Unlimited puzzles made on demand by a seeded generator, without end: U-n is always `make(n)`. `levelOf(n)` must be cheap; the picker walks serials with it (passed to `Fables.start`) |
