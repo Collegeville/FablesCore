@@ -25,7 +25,7 @@
   Fables.start({
     game: {
       id: 'musictest', name: 'MusicTest', tagline: 'Hear it, find it', color: '#15803d', colorDark: '#86efac',
-      maxAttempts: 3, url: 'https://x.test/music/', weeklyRamp: false,
+      maxAttempts: 3, url: 'https://x.test/music/', feedbackUrl: 'https://x.test/issues/new?title=Puzzle%20{id}', weeklyRamp: false,
       levelLabels: { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday', 7: 'Sunday capstone' },
       help: '<h2>How to play</h2><p>Listen, then pick the score.</p>',
     },

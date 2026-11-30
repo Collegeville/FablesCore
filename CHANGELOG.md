@@ -2,6 +2,11 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## 0.12.0
+
+- **The problem-report link, for every puzzle:** under every finished puzzle and on the results screen, a quiet line: "Spotted a problem with this puzzle? Tell us. Reporting uses a free GitHub account." It opens a new issue in the game's own repo, titled from `feedbackUrl`, with the game and its version and the puzzle's permanent ID, number and version filled in (unless the game's template sets its own body). A repeat reports the original puzzle; a multi-part day reports the part.
+- **Required settings:** a game without `id`, `name`, `url` or `feedbackUrl` refuses to start and says which are missing, rather than quietly differing from the family (`Fables.missingSettings`). **Breaking** for a game without `feedbackUrl`: add `feedbackUrl: 'https://github.com/Collegeville/<Game>/issues/new?title=Puzzle%20{id}%20({serial})'` to its `game` settings before taking this update.
+
 ## 0.11.1
 
 - **Practice it with Unlimited made on demand:** when the Archive has no unplayed puzzle of the weakest kind, a game whose Unlimited is made on demand (DataFables, EarFables, ClapFables) opens the first unplayed Unlimited puzzle of that kind.

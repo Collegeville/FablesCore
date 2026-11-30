@@ -285,8 +285,10 @@ test.describe('behavior in the browser', () => {
     await choice(page, p.answer).click();
     await expect(page.locator('.fables-results')).toContainText('Streak: 1 day');
     await expect(page.locator('.fables-share-text')).toContainText(`?p=${p.of}%402`);
-    await expect(page.locator('.fables-results')).toContainText(`Report a problem with ${p.of}`);
-    await expect(page.locator('.fables-report')).not.toContainText('@');
+    // The report names the original puzzle, never the repeat's ID.
+    const report = decodeURIComponent(await page.locator('.fables-results .fables-report a').getAttribute('href'));
+    expect(report).toContain(`Puzzle: ${p.of} (`);
+    expect(report).not.toContain('@');
     await page.reload();
     await expect(page.locator('.fables-results')).toContainText('Congratulations!');
   });
