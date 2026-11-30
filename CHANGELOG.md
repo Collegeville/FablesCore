@@ -2,6 +2,10 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## 0.11.1
+
+- **Practice it with Unlimited made on demand:** when the Archive has no unplayed puzzle of the weakest kind, a game whose Unlimited is made on demand (DataFables, EarFables, ClapFables) opens the first unplayed Unlimited puzzle of that kind.
+
 ## 0.11.0
 
 Everything here came from DataFables, decided with Mike on 2026-11-30 so every Fables game has it.
