@@ -2,7 +2,9 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
-## Unreleased
+## 0.11.0
+
+Everything here came from DataFables, decided with Mike on 2026-11-30 so every Fables game has it.
 
 - **Difficulty log in every game:** an opt-in switch under Help keeps, on the device only, each finished puzzle's difficulty, kind, level and tries (plus a game's own `logDetails`), to download and share for tuning difficulty, or clear. Moved from DataFables into the core.
 - **Skills in every game's Stats:** solve rate by kind of puzzle (`concept`, or a game's `conceptOf`), what is reliable and what needs work, and **Practice it** for the weakest kind: an unplayed past puzzle from the Archive, or Unlimited's Pick mode set to that concept. Records now note their concept; older ones get it from the bank. Shown once results cover two kinds. Moved from DataFables into the core.
