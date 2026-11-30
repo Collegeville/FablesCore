@@ -19,7 +19,7 @@ To take the update: open the pull request, read the notes, open the game from th
 
 ## One-time setup in each game repo
 
-1. Copy `templates/update-fables-core.yml` to `.github/workflows/update-fables-core.yml` in the game. If the game keeps the core somewhere other than `fables-core` (DataFables would use `site/fables-core`), change `CORE_DIR` at the top of the file.
+1. Copy `templates/update-fables-core.yml` to `.github/workflows/update-fables-core.yml` in the game. If the game keeps the core somewhere other than `fables-core`, change `CORE_DIR` at the top of the file.
 2. On github.com, open the game repo's **Settings > Actions > General**. Under **Workflow permissions**, tick **Allow GitHub Actions to create and approve pull requests** and save.
 3. Add the game to `registry.json` in FablesCore, with `"active": true`.
 
@@ -39,6 +39,3 @@ To check the token, open **Actions > Notify games > Run workflow**: it starts th
 
 When the token is missing, the release still works and the notify step shows a warning; games fall back to their weekly check. When the token has expired or does not cover a game, the notify step fails and names the game, and the release itself is already done; renew the token and run **Notify games** by hand. An organization-owned GitHub App would avoid expiring tokens, but it is more setup than this family needs now.
 
-## DataFables
-
-DataFables keeps the core at `site/fables-core` (its update workflow sets `CORE_DIR` to that). Its daily publish workflow copies `site/` into the published site, so a merged update pull request goes live with the next publish.

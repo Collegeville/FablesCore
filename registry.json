@@ -23,7 +23,7 @@
     },
     {
       "repo": "Collegeville/DataFables",
-      "coreDir": "site/fables-core",
+      "coreDir": "fables-core",
       "active": true
     },
     {
