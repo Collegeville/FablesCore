@@ -2,7 +2,7 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
-## Unreleased
+## 0.10.0
 
 - **A bank can say when its ramp starts:** `rampFrom` on a bank (a Monday) means earlier days are checked without the weekly-ramp rules, in the browser and by `build-site.js`. For a game that added the ramp after launch, so its whole history can live in one bank (DataFables).
 - **The author's name:** `game.author` sets the name in the footer's copyright notice, so a Fables game built by someone else can carry its own notice. It defaults to Michael A. Heroux, so existing games are unchanged.
