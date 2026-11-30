@@ -1,0 +1,73 @@
+name: Propose my game for the Collegeville collection
+description: You built a Fables game on FablesCore and would like it listed in the Collegeville Fables collection.
+title: "Collection proposal: "
+labels: ["collection-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for building a Fables game! Your game is yours, and you can host it wherever you like, for as long as you like. This proposal asks for it to join the Collegeville Fables collection on the [Games page](https://collegeville.github.io/games/).
+
+        Mike Heroux reviews each proposal against the published [review checklist](https://collegeville.github.io/games/build/#checklist) and the [Fables standards](https://collegeville.github.io/games/build/#standards), and may ask for changes. Whether an accepted game is hosted in the Collegeville organization or listed with a link to where it lives is decided together, game by game.
+  - type: input
+    id: game
+    attributes:
+      label: Link to the game
+      placeholder: https://your-name.github.io/YourFables/
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Link to the game's repo
+      placeholder: https://github.com/your-name/YourFables
+    validations:
+      required: true
+  - type: input
+    id: discipline
+    attributes:
+      label: The discipline
+      description: What field is the game for?
+    validations:
+      required: true
+  - type: textarea
+    id: skill
+    attributes:
+      label: The skill it builds
+      description: What real, current skill does it build or keep sharp?
+    validations:
+      required: true
+  - type: input
+    id: audience
+    attributes:
+      label: Who it is for
+      placeholder: "For example: chemistry students and lab technicians"
+    validations:
+      required: true
+  - type: textarea
+    id: puzzles
+    attributes:
+      label: How the puzzles were made and checked
+      description: How were they written or generated, and how did you check that each one is accurate and has exactly one defensible answer? Who else has played them?
+    validations:
+      required: true
+  - type: textarea
+    id: maintainer
+    attributes:
+      label: Who maintains it, and the plan for new puzzles
+      description: Name the maintainer (a GitHub username is fine), and say how new puzzles will keep coming.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: The review checklist
+      description: Tick what the game already does. It's fine to propose with a few unticked and ask for help.
+      options:
+        - label: Uses FablesCore, kept up to date with the update workflow.
+        - label: A daily puzzle that builds a real, current skill, with a one-line moral at the end of each puzzle.
+        - label: Each puzzle has exactly one defensible answer, is accurate and clear, and difficulty climbs through the week.
+        - label: Follows the Fables standards for privacy, security, spoilers and problem reports.
+        - label: MIT for code, CC BY 4.0 for content, a plain copyright notice, and no photos or likenesses of real people.
+        - label: Uses the standard share format with one link.
+        - label: Has a named maintainer and a plan for new puzzles.

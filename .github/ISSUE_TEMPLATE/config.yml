@@ -1,0 +1,6 @@
+# Blank issues stay allowed: every Fables puzzle's problem-report link opens a prefilled issue here.
+blank_issues_enabled: true
+contact_links:
+  - name: Make your own Fables game
+    url: https://collegeville.github.io/games/build/
+    about: A walkthrough for building a game on FablesCore, the Fables standards, and the review checklist.

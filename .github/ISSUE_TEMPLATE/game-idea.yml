@@ -1,0 +1,61 @@
+name: I have an idea for a Fables game
+description: Suggest a new Fables game. If it's a good fit, Mike Heroux is happy to create the puzzles.
+title: "Game idea: "
+labels: ["game-idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a game! A Fables game is a small daily puzzle that builds a real skill, one that matters more as AI does more of the mechanical work.
+
+        Three short answers are all we need. Plain words are best, and a rough idea is fine. This issue is public, so please leave out anything personal.
+  - type: input
+    id: discipline
+    attributes:
+      label: 1. The discipline
+      description: |
+        What field is the game for? For example: data science, or any science that works with data (DataFables); computer science (CodeFables, ScaleFables, TestFables); music theory (EarFables, ClapFables); user and developer experience, a blend of computer science and the social sciences (UDXFables).
+      placeholder: "For example: organic chemistry"
+    validations:
+      required: true
+  - type: textarea
+    id: skill
+    attributes:
+      label: 2. The skill
+      description: |
+        What real skill do people in that field need to build or keep sharp? If you can, name something they practice today that a daily puzzle could support. For example: transcribing sound to a musical score (EarFables); hearing a rhythm and picking the written rhythm that matches (ClapFables); reading code and predicting what it does (CodeFables); finding what is wrong with a table (DataFables).
+    validations:
+      required: true
+  - type: textarea
+    id: puzzle
+    attributes:
+      label: 3. The puzzle
+      description: |
+        What kind of puzzle or quiz would exercise that skill? How could each puzzle have exactly one answer that an expert would defend? For example, a DataFables puzzle shows a small table with one wrong cell, or none, and you pick it.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example puzzle (optional)
+      description: If one comes to mind, write it out with its answer. Even a rough one helps.
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Who is it for? (optional)
+      options:
+        - Students
+        - Practitioners
+        - Both
+        - Not sure
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to help? (optional)
+      options:
+        - label: I'd like to help write puzzles.
+        - label: I'd like to help review puzzles.
+  - type: markdown
+    attributes:
+      value: |
+        **What happens next:** Mike reads every idea and may ask a question or two here. A good idea is built when there's time. There's no set timeline, and not every idea becomes a game. Your idea stays public, so others can build on it too.

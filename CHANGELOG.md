@@ -2,6 +2,10 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## Unreleased
+
+- **The author's name:** `game.author` sets the name in the footer's copyright notice, so a Fables game built by someone else can carry its own notice. It defaults to Michael A. Heroux, so existing games are unchanged.
+
 ## 0.9.0
 
 - **Music** (`fables-core/music/`, for EarFables and ClapFables, see [docs/MUSIC.md](docs/MUSIC.md)): a music data model with a canonical audible form (two pieces sound the same exactly when it matches, so a tie and a longer note count as one sound), standard-notation and beaming rules, seeded random numbers and a generate-and-check harness with the shared pick-the-score checks, a small SVG engraver (treble and one-line percussion staves), a Web Audio engine with a lookahead scheduler and the iPhone silent-switch workaround, and the pick-the-score cards with a listen counter, keyboard play, and every choice playable after the answer. Games that don't load these files are unaffected.
