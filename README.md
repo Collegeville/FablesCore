@@ -24,6 +24,7 @@ FablesCore holds everything the games have in common, so it is improved once and
 - **Unlimited mode:** extra puzzles on their own numbers (U-1, U-2, …), chosen by concept and level or as a random mix, preferring ones the player hasn't solved. They never touch the daily streak.
 - **Music:** a music data model, a small notation engraver, a Web Audio player and pick-the-score cards, shared by the listening games (EarFables, ClapFables). See [docs/MUSIC.md](docs/MUSIC.md).
 - **Puzzle identity, difficulty, progress:** permanent IDs and serial numbers checked when a game starts, a difficulty score with a hook for real player data, and streaks and stats saved on the player's device only.
+- **Make it a habit:** Help offers a daily reminder as a small calendar file that links to the game. The player's calendar does the reminding; nothing is sent anywhere.
 - **Your data:** Help lets a player download their results and import them on another phone or browser, since results never leave the device. Importing adds what is missing and never replaces a solved puzzle with an unsolved one.
 
 The code is plain HTML, CSS and JavaScript with no frameworks and no build step.

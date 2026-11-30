@@ -4,6 +4,7 @@ Every release is a version tag (`v0.1.0`) with a section here. Games record the 
 
 ## Unreleased
 
+- **Make it a habit:** Help offers "Add a daily 8:00 AM reminder to your calendar", a small calendar file with a daily event that links to the game (`Fables.reminderIcs`). Shown when the game sets `url`. Moved from DataFables into the core.
 - **Your data:** Help gets a section to download a player's results (`<game>-progress-<date>.json`) and import them on another phone or browser. Importing adds what is missing, never replaces a solved puzzle with an unsolved one, brings puzzles in progress across, and keeps the device's own settings. The core's store gains `exportData()` and `importData(data)`; a store adapter can supply its own (DataFables does, so its older export files still import). Moved from DataFables into the core.
 
 ## 0.10.0
