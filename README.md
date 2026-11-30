@@ -125,6 +125,7 @@ window.MY_BANK = {
 - **`id`** is permanent and unique across both tracks. It is used by saved progress, share links (`?p=cf-d-0001`) and bug reports, and is never changed or reused, even if a puzzle is retired.
 - **`serial`** is the number players see. It runs 1, 2, 3, … with no gaps within each track, so daily #12 and U-12 are different puzzles. It is stored, never worked out from the date.
 - **Daily puzzles** have a `date`. Sundays must be capstones, and Monday to Saturday must not get easier.
+- **`rampFrom`** (optional, on the bank): the Monday the weekly ramp starts, for a game that added it after launch (DataFables). Earlier days are checked without the ramp rules, by the game and by the site builder.
 - **Unlimited puzzles** have a `concept` and a `level`.
 - Optional fields the core shows: `title`, `explanation` and `moral` (every Fables puzzle ends with a one-line moral).
 

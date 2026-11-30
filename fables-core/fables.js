@@ -87,7 +87,9 @@
   // days are checked without it.
   const rampOn = (ramp, date) => ramp === true || (typeof ramp === 'string' && dayNumber(date) >= dayNumber(ramp));
 
-  function validateBank(bank, { ramp = true } = {}) {
+  // A bank may name the Monday its own ramp starts (`rampFrom`), for a game that added the ramp
+  // after it had players; an explicit `ramp` still wins.
+  function validateBank(bank, { ramp = bank?.rampFrom ?? true } = {}) {
     const errors = [];
     if (!bank || typeof bank !== 'object') return { ok: false, errors: ['The puzzle bank is missing.'] };
     const ids = new Map();
@@ -785,7 +787,7 @@
     const bank = options.bank ? withRepeats(options.bank, day) : null;
     const maxAttempts = game.maxAttempts ?? 3;
     // true by default; false for no ramp; { from: 'YYYY-MM-DD' } for a ramp that starts on a Monday.
-    const ramp = game.weeklyRamp === false ? false : game.weeklyRamp?.from ?? true;
+    const ramp = game.weeklyRamp === false ? false : game.weeklyRamp?.from ?? options.bank?.rampFrom ?? true;
     const runMode = game.unlimitedLevels === 'run';
     // A game may plug in its own storage (see README, "Store adapter"); otherwise the core's.
     const store = options.store ?? createStore(game.id, undefined, options.migrations);

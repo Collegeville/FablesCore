@@ -56,3 +56,13 @@ test('Sundays must be capstones and the week must climb', () => {
 test('assertBank throws with every problem listed', () => {
   assert.throws(() => F.assertBank({ daily: [{ serial: 1 }] }), /missing id[\s\S]*missing difficulty/);
 });
+
+test('a bank can name the Monday its ramp starts', () => {
+  // A week before the ramp, with no capstone and no climb, then a ramp week.
+  const before = [1, 2, 3, 4, 5, 6, 7].map((d) => ({ id: `pre-${d}`, serial: d, date: `2026-11-${String(15 + d).padStart(2, '0')}`, difficulty: 8 - d }));
+  const bank = { daily: [...before, ...weekOf('2026-11-23', 8)], unlimited, rampFrom: '2026-11-23' };
+  assert.deepEqual(F.validateBank(bank), { ok: true, errors: [] });
+  assert.doesNotThrow(() => F.assertBank(bank));
+  assert.equal(F.validateBank({ ...bank, rampFrom: undefined }).ok, false);
+  assert.equal(F.validateBank(bank, { ramp: true }).ok, false, 'an explicit ramp still wins');
+});
