@@ -263,7 +263,7 @@ test.describe('behavior in the browser', () => {
 
   test('About comes after Help, with the game’s own text and a link to the family', async ({ page }) => {
     await open(page);
-    await expect(page.locator('.fables-tabs a')).toHaveText(['Today', 'Unlimited', 'Stats', 'Help', 'About']);
+    await expect(page.locator('.fables-tabs a')).toHaveText(['Today', 'Unlimited', 'Archive', 'Stats', 'Help', 'About']);
     const tops = await page.locator('.fables-tabs a').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
     expect(new Set(tops).size).toBe(1); // one line, even on a phone
     await page.getByRole('link', { name: 'About', exact: true }).click();

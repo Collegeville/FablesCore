@@ -24,6 +24,10 @@ FablesCore holds everything the games have in common, so it is improved once and
 - **Unlimited mode:** extra puzzles on their own numbers (U-1, U-2, …), chosen by concept and level or as a random mix, preferring ones the player hasn't solved. They never touch the daily streak.
 - **Music:** a music data model, a small notation engraver, a Web Audio player and pick-the-score cards, shared by the listening games (EarFables, ClapFables). See [docs/MUSIC.md](docs/MUSIC.md).
 - **Puzzle identity, difficulty, progress:** permanent IDs and serial numbers checked when a game starts, a difficulty score with a hook for real player data, and streaks and stats saved on the player's device only.
+- **Skills:** Stats shows how often each kind of puzzle (its `concept`) is solved, what is reliable and what needs work, and **Practice it** opens an unplayed past puzzle of the weakest kind (or Unlimited set to that concept).
+- **Difficulty log:** an opt-in log under Help of how many tries each puzzle took, with its difficulty, kept on the device to help tune difficulty scores; the player can download it to share or clear it.
+- **Make it a habit:** Help offers a daily reminder as a small calendar file that links to the game. The player's calendar does the reminding; nothing is sent anywhere.
+- **Your data:** Help lets a player download their results and import them on another phone or browser, since results never leave the device. Importing adds what is missing and never replaces a solved puzzle with an unsolved one.
 
 The code is plain HTML, CSS and JavaScript with no frameworks and no build step.
 
@@ -168,6 +172,7 @@ A game that already has players can keep its own saved data. Pass `store` to `Fa
 | `solvedIds()` | A Set of the IDs of solved puzzles |
 | `loadState(id)`, `saveState(id, state)` | The in-progress state of one puzzle |
 | `settings()`, `saveSettings(s)` | Settings such as `sound` |
+| `exportData()`, `importData(data)` | Optional: everything the game keeps, as plain data, and merging such data back in, returning `{ added, upgraded, inProgress }` (or throwing an `Error` whose message the player sees). With both, Help shows **Your data**. The core's own store has them; an adapter may keep its own export format, and older files in that format still import |
 
 Records the core writes look like `{ id, serial, track, date, onTime, solved, attempts, maxAttempts }`, plus `set`, `part` and `parts` for a part of a multi-part day. An adapter can store them in whatever shape it already uses, as long as `records()` gives them back in this shape. `tagRecord()`, also passed to `Fables.start`, returns extra fields to add to every record.
 
@@ -192,11 +197,11 @@ Puzzles from a provider are checked one at a time as they load, with the same ru
 | `weeklyRamp: false` | For a game without the Monday-to-Saturday ramp yet: no Sunday-capstone or climb rules, and the kicker shows just the weekday |
 | `weeklyRamp: { from: 'YYYY-MM-DD' }` | The ramp starts on that Monday; earlier days are treated as `weeklyRamp: false`. For a game that adds the ramp after it has players |
 | `updates: false` or `{ every, idle }` | Turns off the check for a new day or release, or changes how often it looks and how long without input counts as idle (milliseconds; the defaults are five minutes and two) |
-| `archive: { days: 60 }` | Adds an **Archive** tab listing past days. A past day opens with `?archive=YYYY-MM-DD` as practice: it is recorded, but never changes the streak |
+| `archive: { days: 60 }` or `archive: false` | The **Archive** tab, on by default, lists the last 60 past days (or `days`). A past day opens with `?archive=YYYY-MM-DD` as practice: it is recorded, but never changes the streak. `false` turns it off |
 | `author: 'Your Name'` | The name in the footer's copyright notice (`game` setting). Defaults to Michael A. Heroux, so only a game by someone else needs it |
 | `levelLabels: { 1: 'Monday', … }` | Names for levels in the Unlimited picker and the kicker (`game` setting) |
 | `unlimitedGenerator: { levels, levelOf, idOf, serialOf, make }` | Unlimited puzzles made on demand by a seeded generator, without end: U-n is always `make(n)`. `levelOf(n)` must be cheap; the picker walks serials with it (passed to `Fables.start`) |
-| `unlimitedLevels: 'run'`, `runLevels: { levels: 5, perLevel: 3 }` | Unlimited levels rise with the run (solves in a row): every three solves goes up a level, and a miss starts over. Replaces the concept and level picker with a run banner, and Stats shows current and best run |
+| `unlimitedLevels: 'run'`, `runLevels: { levels: 5, perLevel: 3 }` | Every game's Unlimited offers **Run** (the level rises with solves in a row: every three solves goes up a level through the game's levels, and a miss starts over) and **Pick** (choose a level or concept, or a random mix). `unlimitedLevels: 'run'` makes Run the default; the player's choice is remembered. Stats shows current and best run in every game |
 
 The core also resumes an Unlimited puzzle that was started but not finished.
 
@@ -206,11 +211,13 @@ Passed to `Fables.start` alongside `render` and `check`. Each gets `{ store, rec
 
 | Hook | Where it shows |
 | --- | --- |
-| `intro: { today, unlimited }` | A first-visit card on that tab, with **Got it** (HTML text or elements) |
+| `intro: { today, unlimited }` or `intro: false` | A first-visit card on that tab, with **Got it** (HTML text or elements). Without it, Today's card is the game's `help` text; `false` shows none |
 | `stats(ctx)` | Extra sections on Stats (DataFables: points, this week, skills) |
 | `help(ctx)` | Extra sections on Help (DataFables: difficulty log, export and import, reminder) |
 | `resultNote(puzzle, { solved, track, set, screen })` | Extra lines in the result, under the verdict. Called for the finished puzzle (`screen: 'puzzle'`) and the results screen (`'results'`, where the board is not on screen, and where `puzzle` is the last part of a multi-part day) |
 | `tagRecord()` | Extra fields on every record |
+| `logDetails(puzzle, day)` | Extra fields for the opt-in difficulty log (DataFables: each table's size and settings) |
+| `conceptOf(puzzle, day)` | The kind of puzzle, for **Skills** in Stats, when it is not the puzzle's (or its day's) `concept` (DataFables: the defect type). Records note it, and older results get it from the bank. Named by `conceptLabels` |
 | `shareNote(puzzle, { track, set })` | A short note after the score in the shared text and picture (the music games: `🎧 2` listens) |
 
 ### Difficulty

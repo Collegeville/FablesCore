@@ -2,6 +2,18 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## 0.11.0
+
+Everything here came from DataFables, decided with Mike on 2026-11-30 so every Fables game has it.
+
+- **Difficulty log in every game:** an opt-in switch under Help keeps, on the device only, each finished puzzle's difficulty, kind, level and tries (plus a game's own `logDetails`), to download and share for tuning difficulty, or clear. Moved from DataFables into the core.
+- **Skills in every game's Stats:** solve rate by kind of puzzle (`concept`, or a game's `conceptOf`), what is reliable and what needs work, and **Practice it** for the weakest kind: an unplayed past puzzle from the Archive, or Unlimited's Pick mode set to that concept. Records now note their concept; older ones get it from the bank. Shown once results cover two kinds. Moved from DataFables into the core.
+- **Run or Pick in every game's Unlimited:** a choice at the top of Unlimited between Run (the level rises with solves in a row, through the game's levels in order) and Pick (choose a level or concept, or a random mix). Pick stays the default, and Run for a game with `unlimitedLevels: 'run'` (DataFables); the player's choice is remembered. Stats shows current and best run everywhere.
+- **A first-visit card in every game:** the first time a player opens Today, a card shows the game's "How to play" help, with **Got it**. A game can still supply its own cards (`intro`), as DataFables does, or turn them off with `intro: false`.
+- **The Archive is on for every game:** the Archive tab (past days as practice, never touching the streak) is now on by default, for the last 60 days. `game.archive: false` turns it off; `{ days }` changes how far back it goes.
+- **Make it a habit:** Help offers "Add a daily 8:00 AM reminder to your calendar", a small calendar file with a daily event that links to the game (`Fables.reminderIcs`). Shown when the game sets `url`. Moved from DataFables into the core.
+- **Your data:** Help gets a section to download a player's results (`<game>-progress-<date>.json`) and import them on another phone or browser. Importing adds what is missing, never replaces a solved puzzle with an unsolved one, brings puzzles in progress across, and keeps the device's own settings. The core's store gains `exportData()` and `importData(data)`; a store adapter can supply its own (DataFables does, so its older export files still import). Moved from DataFables into the core.
+
 ## 0.10.0
 
 - **A bank can say when its ramp starts:** `rampFrom` on a bank (a Monday) means earlier days are checked without the weekly-ramp rules, in the browser and by `build-site.js`. For a game that added the ramp after launch, so its whole history can live in one bank (DataFables).
