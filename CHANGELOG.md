@@ -4,6 +4,7 @@ Every release is a version tag (`v0.1.0`) with a section here. Games record the 
 
 ## Unreleased
 
+- **Difficulty log in every game:** an opt-in switch under Help keeps, on the device only, each finished puzzle's difficulty, kind, level and tries (plus a game's own `logDetails`), to download and share for tuning difficulty, or clear. Moved from DataFables into the core.
 - **Skills in every game's Stats:** solve rate by kind of puzzle (`concept`, or a game's `conceptOf`), what is reliable and what needs work, and **Practice it** for the weakest kind: an unplayed past puzzle from the Archive, or Unlimited's Pick mode set to that concept. Records now note their concept; older ones get it from the bank. Shown once results cover two kinds. Moved from DataFables into the core.
 - **Run or Pick in every game's Unlimited:** a choice at the top of Unlimited between Run (the level rises with solves in a row, through the game's levels in order) and Pick (choose a level or concept, or a random mix). Pick stays the default, and Run for a game with `unlimitedLevels: 'run'` (DataFables); the player's choice is remembered. Stats shows current and best run everywhere.
 - **A first-visit card in every game:** the first time a player opens Today, a card shows the game's "How to play" help, with **Got it**. A game can still supply its own cards (`intro`), as DataFables does, or turn them off with `intro: false`.

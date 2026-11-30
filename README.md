@@ -25,6 +25,7 @@ FablesCore holds everything the games have in common, so it is improved once and
 - **Music:** a music data model, a small notation engraver, a Web Audio player and pick-the-score cards, shared by the listening games (EarFables, ClapFables). See [docs/MUSIC.md](docs/MUSIC.md).
 - **Puzzle identity, difficulty, progress:** permanent IDs and serial numbers checked when a game starts, a difficulty score with a hook for real player data, and streaks and stats saved on the player's device only.
 - **Skills:** Stats shows how often each kind of puzzle (its `concept`) is solved, what is reliable and what needs work, and **Practice it** opens an unplayed past puzzle of the weakest kind (or Unlimited set to that concept).
+- **Difficulty log:** an opt-in log under Help of how many tries each puzzle took, with its difficulty, kept on the device to help tune difficulty scores; the player can download it to share or clear it.
 - **Make it a habit:** Help offers a daily reminder as a small calendar file that links to the game. The player's calendar does the reminding; nothing is sent anywhere.
 - **Your data:** Help lets a player download their results and import them on another phone or browser, since results never leave the device. Importing adds what is missing and never replaces a solved puzzle with an unsolved one.
 
@@ -215,6 +216,7 @@ Passed to `Fables.start` alongside `render` and `check`. Each gets `{ store, rec
 | `help(ctx)` | Extra sections on Help (DataFables: difficulty log, export and import, reminder) |
 | `resultNote(puzzle, { solved, track, set, screen })` | Extra lines in the result, under the verdict. Called for the finished puzzle (`screen: 'puzzle'`) and the results screen (`'results'`, where the board is not on screen, and where `puzzle` is the last part of a multi-part day) |
 | `tagRecord()` | Extra fields on every record |
+| `logDetails(puzzle, day)` | Extra fields for the opt-in difficulty log (DataFables: each table's size and settings) |
 | `conceptOf(puzzle, day)` | The kind of puzzle, for **Skills** in Stats, when it is not the puzzle's (or its day's) `concept` (DataFables: the defect type). Records note it, and older results get it from the bank. Named by `conceptLabels` |
 | `shareNote(puzzle, { track, set })` | A short note after the score in the shared text and picture (the music games: `🎧 2` listens) |
 
