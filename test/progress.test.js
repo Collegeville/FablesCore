@@ -94,3 +94,14 @@ test('a player can export progress and import it on another device', () => {
   assert.throws(() => laptop.importData({ nope: 1 }), /not saved progress/);
   assert.throws(() => laptop.importData({ ...saved, schema: 99 }), /newer version/);
 });
+
+test('skills: solve rate by concept, with what is reliable, what needs work and the weakest', () => {
+  const r = (concept, solved) => ({ id: `${concept}-${Math.random()}`, track: 'daily', concept, solved });
+  const records = [r('loops', true), r('loops', true), r('loops', false), r('lists', false), r('lists', false), r('vars', true), r('vars', true), { id: 'x', solved: true }];
+  const s = F.skillsOf(records, { loops: 'Loops' });
+  assert.deepEqual(s.list.map((k) => [k.concept, k.label, k.solved, k.attempts]), [['vars', 'vars', 2, 2], ['loops', 'Loops', 2, 3], ['lists', 'lists', 0, 2]]);
+  assert.deepEqual(s.reliable.map((k) => k.concept), ['vars']);
+  assert.deepEqual(s.needsWork.map((k) => k.concept), ['lists']);
+  assert.equal(s.weakest.concept, 'lists');
+  assert.equal(F.skillsOf([]).weakest, null);
+});
