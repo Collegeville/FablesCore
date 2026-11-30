@@ -45,7 +45,7 @@ In GitHub Desktop, choose **Repository > Show in Finder**, open the `example` fo
 These are the steps for a game in the Collegeville organization. Anyone can build a Fables game in their own account too: steps 2 to 5 are the same, and steps 1, 6 and 7 come later, only if the game joins the Collegeville collection. [Make your own Fables game](https://collegeville.github.io/games/build/) walks through it in plain language, with the [Fables standards](https://collegeville.github.io/games/build/#standards) every game follows and the review checklist for joining the collection. To suggest a game for Mike to build instead, see [Have an idea for a Fables game?](https://collegeville.github.io/games/ideas/)
 
 1. Create the repo in the Collegeville organization, named as described under Naming below.
-2. Copy the contents of `example/` into it: `index.html`, `game.js`, `game.css`, `icon.json`, the `fables-core` folder, and a `puzzles` folder.
+2. Copy the contents of `example/` into it: `index.html`, `game.js`, `game.css`, `icon.json`, the `fables-core` folder, and the `puzzles` folder. In `index.html`, change the title, description and link preview tags to the game's; in `puzzles/README.md` and the game's README, put the family's spoiler notice (below) with a link to the game.
 3. In `game.js`, change the settings (`id`, `name`, `tagline`, `color`, `url`, `help`, and `feedbackUrl`, which should open an issue in the game's own repo) and write the game's own `render` and `check` (see The contract below).
 4. Write the game's puzzle bank. `example/tools/make-bank.js` shows the pattern: generate puzzles, check that each has exactly one defensible answer, lay out weeks with `Fables.planWeek`, and number them with `Fables.assignSerials`.
 5. Make the icon: edit `icon.json`, then run `node tools/make-icon.js path/to/icon.json` from this repo. See Icons below.
@@ -224,6 +224,19 @@ Passed to `Fables.start` alongside `render` and `check`. Each gets `{ store, rec
 ### Difficulty
 
 `Fables.difficultyScore(inputs, weights)` turns a game's own structural inputs (line count, concepts combined, nesting depth, and so on) into a score. Later, `Fables.adjustDifficulty(score, stats, hook)` lets real player data (plays, solve rate, mean tries) correct it once a puzzle has enough plays.
+
+## Family standards and the weekly check
+
+Every game follows the [Fables standards](https://collegeville.github.io/games/build/#standards). A few are checked every Monday by `tools/family-check.js` (the **Family check** workflow), which keeps one issue open here while any game needs attention:
+
+- **Runway:** daily puzzles built at least 13 weeks ahead; under 8 weeks is a problem.
+- **Unlimited:** made on demand, or a stored list of at least 100 puzzles. The core serves missed puzzles again before repeating solved ones.
+- **Spoiler notice,** the same in the README and in every folder that holds puzzle data:
+  > **Spoiler notice:** the puzzles and their answers are open content, and you're welcome to browse them. Reading ahead will spoil your own fun, so play first: [play GameName](https://collegeville.github.io/GameName/).
+- **Link previews:** Open Graph tags in `index.html`, with the game's 512 px icon.
+- **Problem reports** (`feedbackUrl`) and **the latest FablesCore**.
+
+Run `node tools/family-check.js` to see the report now.
 
 ## Naming, repos and topics
 
