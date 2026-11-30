@@ -1622,7 +1622,7 @@
       main,
       live,
       h('footer', { class: 'fables-footer' },
-        h('p', {}, `© ${year} Michael A. Heroux`),
+        h('p', {}, `© ${year} ${game.author ?? 'Michael A. Heroux'}`),
         h('p', {}, 'Code under ', h('a', { href: 'https://opensource.org/license/mit', rel: 'noopener', target: '_blank' }, 'MIT'),
           ', content under ', h('a', { href: 'https://creativecommons.org/licenses/by/4.0/', rel: 'noopener', target: '_blank' }, 'CC BY 4.0'), '.')));
     return {

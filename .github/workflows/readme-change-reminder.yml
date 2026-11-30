@@ -41,3 +41,50 @@ jobs:
           else
             gh issue create --repo "$SITE_REPO" --title "$TITLE" --body "$body"
           fi
+
+  # The "Make your own Fables game" page (games/build.html on the site) is a friendly walkthrough
+  # of the README's "See it working" and "Making a new game" sections. When those sections change,
+  # open a second, separate reminder so that page gets reviewed too.
+  remind-build-page:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Open or update the reminder issue if the game-making sections changed
+        env:
+          GH_TOKEN: ${{ secrets.SITE_ISSUES_TOKEN }}
+          SITE_REPO: Collegeville/collegeville.github.io
+          TITLE: 'FablesCore README changed: review the Make your own Fables game page'
+          BEFORE: ${{ github.event.before }}
+          COMPARE_URL: ${{ github.event.compare }}
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "No SITE_ISSUES_TOKEN secret, so no reminder was sent."
+            exit 0
+          fi
+          # From "## See it working" up to (not including) "## The contract".
+          section() { awk '/^## See it working/{on=1} /^## The contract/{on=0} on' ; }
+          after=$(section < README.md)
+          before=$(git show "$BEFORE:README.md" 2>/dev/null | section || true)
+          if [ -n "$before" ] && [ "$before" = "$after" ]; then
+            echo "The game-making sections did not change."
+            exit 0
+          fi
+          body="The FablesCore README's \"See it working\" or \"Making a new game\" section changed in ${SHA:0:7}.
+
+          - Commit: $COMMIT_URL
+          - Changes in this push: $COMPARE_URL
+
+          Please review the Make your own Fables game page (\`games/build.html\`). It is a walkthrough of those sections and may need updating."
+          number=$(gh issue list --repo "$SITE_REPO" --state open --search "\"$TITLE\" in:title" --json number,title \
+            --jq "map(select(.title == env.TITLE)) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$SITE_REPO" --body "$body"
+          else
+            gh issue create --repo "$SITE_REPO" --title "$TITLE" --body "$body"
+          fi

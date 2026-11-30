@@ -37,9 +37,11 @@ In GitHub Desktop, choose **Repository > Show in Finder**, open the `example` fo
 
 ## Making a new game
 
+These are the steps for a game in the Collegeville organization. Anyone can build a Fables game in their own account too: steps 2 to 5 are the same, and steps 1, 6 and 7 come later, only if the game joins the Collegeville collection. [Make your own Fables game](https://collegeville.github.io/games/build/) walks through it in plain language, with the [Fables standards](https://collegeville.github.io/games/build/#standards) every game follows and the review checklist for joining the collection. To suggest a game for Mike to build instead, see [Have an idea for a Fables game?](https://collegeville.github.io/games/ideas/)
+
 1. Create the repo in the Collegeville organization, named as described under Naming below.
 2. Copy the contents of `example/` into it: `index.html`, `game.js`, `game.css`, `icon.json`, the `fables-core` folder, and a `puzzles` folder.
-3. In `game.js`, change the settings (`id`, `name`, `tagline`, `color`, `url`, `help`) and write the game's own `render` and `check` (see The contract below).
+3. In `game.js`, change the settings (`id`, `name`, `tagline`, `color`, `url`, `help`, and `feedbackUrl`, which should open an issue in the game's own repo) and write the game's own `render` and `check` (see The contract below).
 4. Write the game's puzzle bank. `example/tools/make-bank.js` shows the pattern: generate puzzles, check that each has exactly one defensible answer, lay out weeks with `Fables.planWeek`, and number them with `Fables.assignSerials`.
 5. Make the icon: edit `icon.json`, then run `node tools/make-icon.js path/to/icon.json` from this repo. See Icons below.
 6. Copy `templates/update-fables-core.yml` to `.github/workflows/update-fables-core.yml` in the game, so it receives core updates as pull requests, and add the game to `registry.json` here.
@@ -190,6 +192,7 @@ Puzzles from a provider are checked one at a time as they load, with the same ru
 | `weeklyRamp: { from: 'YYYY-MM-DD' }` | The ramp starts on that Monday; earlier days are treated as `weeklyRamp: false`. For a game that adds the ramp after it has players |
 | `updates: false` or `{ every, idle }` | Turns off the check for a new day or release, or changes how often it looks and how long without input counts as idle (milliseconds; the defaults are five minutes and two) |
 | `archive: { days: 60 }` | Adds an **Archive** tab listing past days. A past day opens with `?archive=YYYY-MM-DD` as practice: it is recorded, but never changes the streak |
+| `author: 'Your Name'` | The name in the footer's copyright notice (`game` setting). Defaults to Michael A. Heroux, so only a game by someone else needs it |
 | `levelLabels: { 1: 'Monday', … }` | Names for levels in the Unlimited picker and the kicker (`game` setting) |
 | `unlimitedGenerator: { levels, levelOf, idOf, serialOf, make }` | Unlimited puzzles made on demand by a seeded generator, without end: U-n is always `make(n)`. `levelOf(n)` must be cheap; the picker walks serials with it (passed to `Fables.start`) |
 | `unlimitedLevels: 'run'`, `runLevels: { levels: 5, perLevel: 3 }` | Unlimited levels rise with the run (solves in a row): every three solves goes up a level, and a miss starts over. Replaces the concept and level picker with a run banner, and Stats shows current and best run |
