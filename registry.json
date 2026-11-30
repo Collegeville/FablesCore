@@ -35,6 +35,11 @@
       "repo": "Collegeville/ClapFables",
       "coreDir": "fables-core",
       "active": true
+    },
+    {
+      "repo": "Collegeville/ResearchFables",
+      "coreDir": "fables-core",
+      "active": false
     }
   ]
 }
