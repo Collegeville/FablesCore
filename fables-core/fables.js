@@ -376,7 +376,7 @@
   const levelForRun = (run, { levels = 5, perLevel = 3 } = {}) => Math.min(levels, 1 + Math.floor(run / perLevel));
 
   // The puzzle provider: how the core gets puzzles. A game with all its puzzles in one bank needs
-  // nothing more; a game that loads puzzles from files day by day (DataFables) supplies its own
+  // nothing more; a game that loads puzzles from files day by day supplies its own
   // provider with the same async methods.
   function bankProvider(bank, generated) {
     const unlimited = bank.unlimited ?? [];

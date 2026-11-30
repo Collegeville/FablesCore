@@ -58,7 +58,7 @@ module.exports = siteBuilder({ root: join(__dirname, '..'), bank: 'CODEFABLES_BA
 if (require.main === module) console.log(module.exports.buildSite(process.argv[2]));
 ```
 
-It also writes `version.json` (`{ build, day }`), which open pages read to learn about a new day or a new release. A game with its own builder (DataFables) writes that file itself.
+It also writes `version.json` (`{ build, day }`), which open pages read to learn about a new day or a new release.
 
 ## The contract
 
@@ -169,11 +169,11 @@ A game that already has players can keep its own saved data. Pass `store` to `Fa
 | `loadState(id)`, `saveState(id, state)` | The in-progress state of one puzzle |
 | `settings()`, `saveSettings(s)` | Settings such as `sound` |
 
-Records the core writes look like `{ id, serial, track, date, onTime, solved, attempts, maxAttempts }`, plus `set`, `part` and `parts` for a part of a multi-part day. An adapter can store them in whatever shape it already uses, as long as `records()` gives them back in this shape. `tagRecord()`, also passed to `Fables.start`, returns extra fields to add to every record (DataFables uses it for class codes).
+Records the core writes look like `{ id, serial, track, date, onTime, solved, attempts, maxAttempts }`, plus `set`, `part` and `parts` for a part of a multi-part day. An adapter can store them in whatever shape it already uses, as long as `records()` gives them back in this shape. `tagRecord()`, also passed to `Fables.start`, returns extra fields to add to every record.
 
 ### Loading puzzles on demand (provider)
 
-A game with all its puzzles in one `bank` needs nothing more. A game that loads puzzles from files, one day at a time (DataFables), passes a `provider` instead of a `bank`. Every method may be async:
+A game with all its puzzles in one `bank` needs nothing more. A game that loads puzzles from files, one day at a time, passes a `provider` instead of a `bank`. Every method may be async:
 
 | Method | Returns |
 | --- | --- |
@@ -208,9 +208,9 @@ Passed to `Fables.start` alongside `render` and `check`. Each gets `{ store, rec
 | --- | --- |
 | `intro: { today, unlimited }` | A first-visit card on that tab, with **Got it** (HTML text or elements) |
 | `stats(ctx)` | Extra sections on Stats (DataFables: points, this week, skills) |
-| `help(ctx)` | Extra sections on Help (DataFables: class code, difficulty log, export and import, reminder) |
+| `help(ctx)` | Extra sections on Help (DataFables: difficulty log, export and import, reminder) |
 | `resultNote(puzzle, { solved, track, set, screen })` | Extra lines in the result, under the verdict. Called for the finished puzzle (`screen: 'puzzle'`) and the results screen (`'results'`, where the board is not on screen, and where `puzzle` is the last part of a multi-part day) |
-| `tagRecord()` | Extra fields on every record (DataFables: the class code) |
+| `tagRecord()` | Extra fields on every record |
 | `shareNote(puzzle, { track, set })` | A short note after the score in the shared text and picture (the music games: `🎧 2` listens) |
 
 ### Difficulty
