@@ -24,6 +24,7 @@ FablesCore holds everything the games have in common, so it is improved once and
 - **Unlimited mode:** extra puzzles on their own numbers (U-1, U-2, …), chosen by concept and level or as a random mix, preferring ones the player hasn't solved. They never touch the daily streak.
 - **Music:** a music data model, a small notation engraver, a Web Audio player and pick-the-score cards, shared by the listening games (EarFables, ClapFables). See [docs/MUSIC.md](docs/MUSIC.md).
 - **Puzzle identity, difficulty, progress:** permanent IDs and serial numbers checked when a game starts, a difficulty score with a hook for real player data, and streaks and stats saved on the player's device only.
+- **Your data:** Help lets a player download their results and import them on another phone or browser, since results never leave the device. Importing adds what is missing and never replaces a solved puzzle with an unsolved one.
 
 The code is plain HTML, CSS and JavaScript with no frameworks and no build step.
 
@@ -168,6 +169,7 @@ A game that already has players can keep its own saved data. Pass `store` to `Fa
 | `solvedIds()` | A Set of the IDs of solved puzzles |
 | `loadState(id)`, `saveState(id, state)` | The in-progress state of one puzzle |
 | `settings()`, `saveSettings(s)` | Settings such as `sound` |
+| `exportData()`, `importData(data)` | Optional: everything the game keeps, as plain data, and merging such data back in, returning `{ added, upgraded, inProgress }` (or throwing an `Error` whose message the player sees). With both, Help shows **Your data**. The core's own store has them; an adapter may keep its own export format, and older files in that format still import |
 
 Records the core writes look like `{ id, serial, track, date, onTime, solved, attempts, maxAttempts }`, plus `set`, `part` and `parts` for a part of a multi-part day. An adapter can store them in whatever shape it already uses, as long as `records()` gives them back in this shape. `tagRecord()`, also passed to `Fables.start`, returns extra fields to add to every record.
 

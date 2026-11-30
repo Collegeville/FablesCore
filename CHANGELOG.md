@@ -2,6 +2,10 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## Unreleased
+
+- **Your data:** Help gets a section to download a player's results (`<game>-progress-<date>.json`) and import them on another phone or browser. Importing adds what is missing, never replaces a solved puzzle with an unsolved one, brings puzzles in progress across, and keeps the device's own settings. The core's store gains `exportData()` and `importData(data)`; a store adapter can supply its own (DataFables does, so its older export files still import). Moved from DataFables into the core.
+
 ## 0.10.0
 
 - **A bank can say when its ramp starts:** `rampFrom` on a bank (a Monday) means earlier days are checked without the weekly-ramp rules, in the browser and by `build-site.js`. For a game that added the ramp after launch, so its whole history can live in one bank (DataFables).
