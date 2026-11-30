@@ -4,6 +4,7 @@ Every release is a version tag (`v0.1.0`) with a section here. Games record the 
 
 ## Unreleased
 
+- **Run or Pick in every game's Unlimited:** a choice at the top of Unlimited between Run (the level rises with solves in a row, through the game's levels in order) and Pick (choose a level or concept, or a random mix). Pick stays the default, and Run for a game with `unlimitedLevels: 'run'` (DataFables); the player's choice is remembered. Stats shows current and best run everywhere.
 - **A first-visit card in every game:** the first time a player opens Today, a card shows the game's "How to play" help, with **Got it**. A game can still supply its own cards (`intro`), as DataFables does, or turn them off with `intro: false`.
 - **The Archive is on for every game:** the Archive tab (past days as practice, never touching the streak) is now on by default, for the last 60 days. `game.archive: false` turns it off; `{ days }` changes how far back it goes.
 - **Make it a habit:** Help offers "Add a daily 8:00 AM reminder to your calendar", a small calendar file with a daily event that links to the game (`Fables.reminderIcs`). Shown when the game sets `url`. Moved from DataFables into the core.

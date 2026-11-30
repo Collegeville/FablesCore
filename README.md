@@ -199,7 +199,7 @@ Puzzles from a provider are checked one at a time as they load, with the same ru
 | `author: 'Your Name'` | The name in the footer's copyright notice (`game` setting). Defaults to Michael A. Heroux, so only a game by someone else needs it |
 | `levelLabels: { 1: 'Monday', … }` | Names for levels in the Unlimited picker and the kicker (`game` setting) |
 | `unlimitedGenerator: { levels, levelOf, idOf, serialOf, make }` | Unlimited puzzles made on demand by a seeded generator, without end: U-n is always `make(n)`. `levelOf(n)` must be cheap; the picker walks serials with it (passed to `Fables.start`) |
-| `unlimitedLevels: 'run'`, `runLevels: { levels: 5, perLevel: 3 }` | Unlimited levels rise with the run (solves in a row): every three solves goes up a level, and a miss starts over. Replaces the concept and level picker with a run banner, and Stats shows current and best run |
+| `unlimitedLevels: 'run'`, `runLevels: { levels: 5, perLevel: 3 }` | Every game's Unlimited offers **Run** (the level rises with solves in a row: every three solves goes up a level through the game's levels, and a miss starts over) and **Pick** (choose a level or concept, or a random mix). `unlimitedLevels: 'run'` makes Run the default; the player's choice is remembered. Stats shows current and best run in every game |
 
 The core also resumes an Unlimited puzzle that was started but not finished.
 
