@@ -24,7 +24,7 @@ test('the calendar file uses CRLF, balanced blocks, folded lines and escaped tex
   const url = `https://example.org/${'a'.repeat(120)}/`;
   const long = F.reminderIcs({ id: 'x', name: 'X', url, description: 'One, two; three', startDate: '2026-11-13', now });
   assert.ok(long.replace(/\r\n /g, '').includes(`URL:${url}`));
-  assert.ok(long.replace(/\r\n /g, '').includes('One\\, two\; three'));
+  assert.ok(long.replace(/\r\n /g, '').includes('One\\, two\\; three'));
   const noon = F.reminderIcs({ id: 'x', name: 'X', url, startDate: '2026-11-13', time: '12:30', now });
   assert.ok(noon.includes('DTSTART:20261113T123000') && noon.includes('DTEND:20261113T124000'));
 });
