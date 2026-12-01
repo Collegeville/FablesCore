@@ -40,6 +40,11 @@
       "repo": "Collegeville/ResearchFables",
       "coreDir": "fables-core",
       "active": true
+    },
+    {
+      "repo": "Collegeville/InsightFables",
+      "coreDir": "fables-core",
+      "active": false
     }
   ]
 }
