@@ -233,7 +233,7 @@ Every game follows the [Fables standards](https://collegeville.github.io/games/b
 - **Unlimited:** made on demand, or a stored list of at least 100 puzzles. The core serves missed puzzles again before repeating solved ones.
 - **Spoiler notice,** the same in the README and in every folder that holds puzzle data:
   > **Spoiler notice:** the puzzles and their answers are open content, and you're welcome to browse them. Reading ahead will spoil your own fun, so play first: [play GameName](https://collegeville.github.io/GameName/).
-- **Link previews:** Open Graph tags in `index.html`, with the game's 512 px icon.
+- **Link previews:** Open Graph title and description tags in `index.html`, and no `og:image`, so Messages shows the game's small apple-touch-icon beside its name rather than a large picture.
 - **Problem reports** (`feedbackUrl`) and **the latest FablesCore**.
 
 Run `node tools/family-check.js` to see the report now.

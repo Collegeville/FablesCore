@@ -2,6 +2,10 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## Unreleased
+
+- **Small link previews:** the example's `index.html` drops `og:image`, so a shared link shows the game's small icon beside its name, as before, rather than a large 512 px picture. The family check now flags a game page that still has `og:image`. Each game removes its four `og:image` lines; nothing in `fables-core/` changes.
+
 ## 0.12.1
 
 - **Calendar reminder:** semicolons in the event's text are now escaped (`\;`), as the calendar standard requires. Before, a game whose name or tagline contained a semicolon could make some calendar apps cut the description short. No game needs to change anything.

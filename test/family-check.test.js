@@ -16,7 +16,7 @@ const good = {
   'puzzles/bank.js': bank('2027-06-01', 120),
   'README.md': `# G\n\n${NOTICE}\n`,
   'puzzles/README.md': `# Puzzle data\n\n${NOTICE}\n`,
-  'index.html': '<meta property="og:image" content="x">',
+  'index.html': '<meta property="og:title" content="G">',
   'game.js': "feedbackUrl: 'https://x.test/new',",
   'fables-core/VERSION': '1.0.0\n',
 };
@@ -32,6 +32,11 @@ test('the family check names what needs attention', async () => {
   const r = await run({ ...good, 'puzzles/bank.js': bank('2027-01-10', 40), 'README.md': '# G', 'index.html': '', 'game.js': '', 'fables-core/VERSION': '0.9.0' });
   const text = r.problems.join('\n');
   for (const p of [/5 weeks ahead\): add weeks now/, /40 stored puzzles, under the floor of 100/, /README has no spoiler notice/, /no link preview tags/, /no feedbackUrl/, /FablesCore 0\.9\.0, latest is 1\.0\.0/]) assert.match(text, p);
+});
+
+test('a share image is flagged, since it makes link previews large', async () => {
+  const r = await run({ ...good, 'index.html': '<meta property="og:title" content="G"><meta property="og:image" content="x">' });
+  assert.match(r.problems.join('\n'), /og:image, which makes link previews large/);
 });
 
 test('a short runway above the warning is a note, and Unlimited on demand needs no list', async () => {

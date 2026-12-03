@@ -58,7 +58,8 @@ async function checkGame({ repo, coreDir }, { today, latest }) {
   const notice = /^> \*\*Spoiler notice:\*\* the puzzles and their answers are open content/m;
   if (!notice.test(readme ?? '')) problems.push('README has no spoiler notice in the family wording');
   if (!notice.test(puzzlesReadme ?? '')) problems.push('puzzles/README.md has no spoiler notice');
-  if (!/property="og:image"/.test(page ?? '')) problems.push('index.html has no link preview tags');
+  if (!/property="og:title"/.test(page ?? '')) problems.push('index.html has no link preview tags');
+  if (/property="og:image"/.test(page ?? '')) problems.push('index.html has og:image, which makes link previews large: remove it');
   if (!/feedbackUrl\s*:/.test(gameJs ?? '')) problems.push('game.js sets no feedbackUrl (problem-report link)');
   const v = version?.trim();
   if (v !== latest) problems.push(`FablesCore ${v ?? 'unknown'}, latest is ${latest}: merge its update pull request`);
