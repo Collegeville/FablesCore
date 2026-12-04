@@ -1,6 +1,6 @@
 # FablesCore
 
-The shared framework for the Fables games: small daily puzzle games for the skills that matter more as AI changes how software is made. Six of them keep people sharp at work AI now does quickly, so they can still judge it. UDXFables trains what grows in importance as AI automates the mechanics: user and developer experience, shaped by people working with AI, for the people and AI agents who build and use a product. EarFables, ClapFables and ChordFables train the musician's ear and eye, so people can check the music AI now writes and transcribes. ResearchFables keeps research judgment sharp: whether a result, a study or a citation is what it seems. Eleven games are live, and all of them run on FablesCore:
+The shared framework for the Fables games: small daily puzzle games for the skills that matter more as AI changes how software is made. Seven of them keep people sharp at work AI now does quickly, so they can still judge it. UDXFables trains what grows in importance as AI automates the mechanics: user and developer experience, shaped by people working with AI, for the people and AI agents who build and use a product. EarFables, ClapFables and ChordFables train the musician's ear and eye, so people can check the music AI now writes and transcribes. ResearchFables keeps research judgment sharp: whether a result, a study or a citation is what it seems. Twelve games are live, and all of them run on FablesCore:
 
 | Game | What it asks | For |
 | --- | --- | --- |
@@ -11,6 +11,7 @@ The shared framework for the Fables games: small daily puzzle games for the skil
 | [TestFables](https://collegeville.github.io/TestFables/) | When can you trust a green checkmark? | Undergraduate students who know basic programming |
 | [UDXFables](https://collegeville.github.io/UDXFables/) | Who is it for, and what do they need right now? For the people and agents who build and use a product. | Anyone who builds software, tools, or communities |
 | [EpsilonFables](https://collegeville.github.io/EpsilonFables/) | How many digits can you trust? Floating point, conditioning, stability and convergence. | Upper-division students and practicing scientists |
+| [VnVFables](https://collegeville.github.io/VnVFables/) | Verification and validation: can you trust what the code produced? Tests, convergence, validation, reproducibility and provenance. | Upper-division and graduate students, research software engineers and scientists |
 | [EarFables](https://collegeville.github.io/EarFables/) | Hear the tune, find the score: pick the score that matches a short melody. | Music students and anyone learning to read music |
 | [ClapFables](https://collegeville.github.io/ClapFables/) | Hear the rhythm, find the score: pick the written rhythm that matches two clapped bars. | Music students and anyone learning to read rhythm |
 | [ChordFables](https://collegeville.github.io/ChordFables/) | Hear the harmony, find the score: pick the score that matches a short chord progression. | Music students and anyone learning harmony |
