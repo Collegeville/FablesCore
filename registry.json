@@ -47,6 +47,11 @@
       "active": true
     },
     {
+      "repo": "Collegeville/ChordFables",
+      "coreDir": "fables-core",
+      "active": true
+    },
+    {
       "repo": "Collegeville/InsightFables",
       "coreDir": "fables-core",
       "active": false
