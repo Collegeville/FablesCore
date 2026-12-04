@@ -52,6 +52,11 @@
       "active": true
     },
     {
+      "repo": "Collegeville/SequelFables",
+      "coreDir": "fables-core",
+      "active": true
+    },
+    {
       "repo": "Collegeville/InsightFables",
       "coreDir": "fables-core",
       "active": false
