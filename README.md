@@ -1,10 +1,11 @@
 # FablesCore
 
-The shared framework for the Fables games: small daily puzzle games for the skills that matter more as AI changes how software is made. Five of them keep people sharp at work AI now does quickly, so they can still judge it. UDXFables trains what grows in importance as AI automates the mechanics: user and developer experience, shaped by people working with AI, for the people and AI agents who build and use a product. EarFables, ClapFables and ChordFables train the musician's ear and eye, so people can check the music AI now writes and transcribes. ResearchFables keeps research judgment sharp: whether a result, a study or a citation is what it seems. Ten games are live, and all of them run on FablesCore:
+The shared framework for the Fables games: small daily puzzle games for the skills that matter more as AI changes how software is made. Six of them keep people sharp at work AI now does quickly, so they can still judge it. UDXFables trains what grows in importance as AI automates the mechanics: user and developer experience, shaped by people working with AI, for the people and AI agents who build and use a product. EarFables, ClapFables and ChordFables train the musician's ear and eye, so people can check the music AI now writes and transcribes. ResearchFables keeps research judgment sharp: whether a result, a study or a citation is what it seems. Eleven games are live, and all of them run on FablesCore:
 
 | Game | What it asks | For |
 | --- | --- | --- |
 | [DataFables](https://collegeville.github.io/DataFables/) | Find what's wrong with the table, or decide that nothing is. | Students and anyone who works with data |
+| [SequelFables](https://collegeville.github.io/SequelFables/) | Read the query, predict the rows: what a SQL query really returns, and whether it answers the question asked. | Students and anyone who works with data |
 | [CodeFables](https://collegeville.github.io/CodeFables/) | Read short Python snippets, predict what they do, and spot what's wrong. | Beginning programmers (CS1) and anyone who judges code |
 | [ScaleFables](https://collegeville.github.io/ScaleFables/) | How does it grow, and how does it speed up? | Students past CS1 and anyone who reasons about performance |
 | [TestFables](https://collegeville.github.io/TestFables/) | When can you trust a green checkmark? | Undergraduate students who know basic programming |
