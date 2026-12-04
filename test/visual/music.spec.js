@@ -113,6 +113,23 @@ test('a listen counts once per press, and replays after the answer do not count'
   await expect(page.locator('.fm-listens')).toHaveText('Listened 2 times');
 });
 
+test('chords: names and descriptions only after the puzzle; the highlight is per chord', async ({ page }) => {
+  await open(page, at('2026-11-25'));
+  await expect(page.locator('.fm-score.fm-grand')).toHaveCount(3);
+  await expect(page.locator('.fm-score text', { hasText: /^(I|IV|V|i|C|F|G|Cm)$/ })).toHaveCount(0);
+  await expect(page.locator('.fm-score[aria-label]')).toHaveCount(0);
+  await axe(page);
+  await card(page, 1).locator('.fm-choose').click();
+  await page.locator('.fm-check').click();
+  await expect(page.locator('.fables-results')).toBeVisible();
+  await page.getByRole('link', { name: 'See the puzzle' }).click();
+  await expect(card(page, 0).locator('.fm-score text', { hasText: 'IV' })).toHaveCount(1);
+  await expect(card(page, 2).locator('.fm-score text', { hasText: /^Cm$/ })).toHaveCount(1);
+  await expect(page.locator('.fm-score').first()).toHaveAttribute('aria-label', /Chords: C, I; F, IV\./);
+  await expect(page.getByText('Show each chord as it plays')).toBeVisible();
+  await axe(page);
+});
+
 test('Unlimited from a generator: named levels, no empty concept picker, numbers without end', async ({ page }) => {
   await open(page, at('2026-11-23', '#unlimited'));
   await expect(page.locator('.fables-kicker')).toHaveText('U-1 v1 · melody · Monday');

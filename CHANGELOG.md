@@ -2,8 +2,9 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
-## Unreleased
+## 0.13.0
 
+- **Chords and the grand staff** (for ChordFables; see [docs/MUSIC.md](docs/MUSIC.md)): a chord is an event with `pitches`, and a piece may have a second `bass` staff. The engraver draws stacked noteheads with one stem, seconds set beside the stem, accidentals in columns so they never collide, the bass clef, and the grand staff joined by a brace. It can label each chord underneath (`annotations`). Playback sounds every note of a chord together, each softer, so a chord is no louder than a note. `harmonicForm` and `choiceChecks({ harmony: true })` judge choices by what a listener hears of harmony: the bass note and the pitch classes above it, so a chord revoiced with octave doublings counts as the same. `pickTheScore` takes `labels` (chord names, shown only after the puzzle is done) and `unit` ("Show each chord as it plays"). Melodies and rhythms draw, sound and compare exactly as before: EarFables and ClapFables need no change.
 - **Small link previews:** the example's `index.html` drops `og:image`, so a shared link shows the game's small icon beside its name, as before, rather than a large 512 px picture. The family check now flags a game page that still has `og:image`. Each game removes its four `og:image` lines; nothing in `fables-core/` changes.
 
 ## 0.12.1

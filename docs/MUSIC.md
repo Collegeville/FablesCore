@@ -1,6 +1,6 @@
 # Music: the shared pieces for listening games
 
-`fables-core/music/` holds what EarFables and ClapFables share, and what a later music game (chords, intervals) can reuse. Each file is a plain script like `fables.js`: in the browser it adds to `window.FablesMusic`; under Node (tests, bank builders) it is a CommonJS module. A game that doesn't use music simply doesn't load these files.
+`fables-core/music/` holds what EarFables, ClapFables and ChordFables share, and what a later music game (intervals, say) can reuse. Each file is a plain script like `fables.js`: in the browser it adds to `window.FablesMusic`; under Node (tests, bank builders) it is a CommonJS module. A game that doesn't use music simply doesn't load these files.
 
 ```html
 <link rel="stylesheet" href="fables-core/music/music.css">
@@ -20,6 +20,13 @@ Times and durations are in quarter notes (a dotted quarter is 1.5), always multi
 - **Text form:** `encode(piece)` and `decode(text, { key, time, tempo })`: `"D4:q E4:e F#4:e~ | F#4:h r:q"`. Banks store scores this way.
 - **What the ear hears:** `audible(piece)` is the canonical audible form, `[onset, length, midi]` for each sounded note, with ties joined and rests gone. Two pieces sound the same exactly when these are equal: two tied eighths and a quarter are one sound. `audible(piece, { onsets: true })` is onsets only, which is all a click carries. `describe(piece)` reads a score in words for screen readers.
 
+### Chords and the grand staff
+
+- **A chord** is an event with `pitches` (`[{ name, midi }]`, low to high) instead of `name` and `midi`: `makeChord(['C4', 'E4', 'G4'], start, dur)`. In the text form it is `[C4 E4 G4]:w`.
+- **A grand staff** is a piece with a second staff, `bass`, bar for bar: `{ key, time, tempo, bars, bass }`. In the text form the two staves are separated by `||`: `"[E4 G4 C5]:w || C3:w"`.
+- **What the ear hears of harmony:** `harmonicForm(piece)` gives, at each onset, the lowest sounding note and the set of pitch classes above it. Two voicings of the same chord in the same inversion that differ only in octave doublings are the same here, and `choiceChecks({ harmony: true })` compares choices by it.
+- `audible`, `describe` and `notationProblems` (through `choiceChecks`) handle chords and both staves. A piece without chords or `bass` behaves exactly as before.
+
 ## 2. Seeded generation and checks (`model.js`)
 
 - `rng(seedText)`: the same seed always gives the same numbers (`next`, `int`, `pick`, `weighted`, `shuffle`, `chance`).
@@ -33,11 +40,20 @@ Times and durations are in quarter notes (a dotted quarter is 1.5), always multi
 
 **Why a small engraver and not VexFlow:** VexFlow (MIT) is about a megabyte with its music font, and needs the font loaded before it draws. The games use a small subset of notation, so about 300 lines that draw exactly that subset are smaller and easier to keep correct. They are covered by SVG snapshots (`test/music/snapshots/`).
 
+**Chords** take a second path through the engraver, so melodies and rhythms draw exactly as before:
+
+- Stacked noteheads, one stem per chord, pointing away from the note farthest from the middle line.
+- In a second, the note farther from the stem's start sits on the other side of the stem.
+- Accidentals are set in columns, from the top down, so no two collide. Double sharps and double flats are drawn.
+- The bass clef has its own key signature, and the grand staff is joined by a brace and through barlines.
+- `annotations` prints lines of text under each top-staff event (chord symbols and Roman numerals).
+
 ## 4. The audio engine (`audio.js`)
 
 `createEngine()` gives `unlock()`, `play(piece, { voice, countIn, intro, metronome, tempo, onNote, onEnd })`, `stop()`, `setVolume()` and `plays` (a replay counter).
 
 - **Sounds:** synthesized only, with no sample files: a soft piano-like voice, a woodblock click, a quieter count-in tick.
+- **Chords:** every note of a chord sounds together, each softer, so a chord is no louder than a single note and no voice drowns out the others.
 - **Timing:** a lookahead scheduler hands the audio clock (`AudioContext.currentTime`) every sound due in the next 120 ms, so a busy page never makes a note late. `timeline(piece, opts)` is the plan it plays, pure and tested.
 - **Unlocking:** the context is created and resumed inside a tap or key press. On iPhone, Web Audio follows the silent switch, so a looping silent `<audio>` element plays too, and the audio session is set to playback where Safari allows it. The player always shows a small hint ("No sound? … check the silent switch"), and it turns bold if the audio context does not start.
 
@@ -55,6 +71,10 @@ render(puzzle, el, play) {
 - **After the end:** every card can be heard, its score is described for screen readers, and **Show each note as it plays** lights the notes as they sound. That highlight is off by default because, before the answer, it would give the notation away. Replays after the end don't count as listens.
 - **Keyboard:** Space plays or replays, 1 to 5 or the arrow keys choose, and Enter checks.
 - **Layout:** two bars to a line on phones and four on wider screens, so the staff stays readable.
+
+**For chords** (ChordFables):
+- `labels` gives, for each choice, lines of text under each chord, such as `[['C', 'I'], ['G7', 'V⁷']]`. They appear only after the puzzle is done, along with the spoken description, since before then they would give the answer away.
+- `unit: 'chord'` makes the highlight switch read "Show each chord as it plays".
 
 `FablesMusic.listensFor(id)` gives a game the count, for `resultNote` and for `shareNote`, which adds it to the share line (`🎧 2`).
 

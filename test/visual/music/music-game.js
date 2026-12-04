@@ -6,6 +6,9 @@
     'C4:q D4:q E4:h | G4:q A4:q E4:h | D4:q E4:q F4:q D4:q | C4:w',
     'C4:q D4:q E4:h | G4:q F4:q E4:h | D4:q E4:q F4:q D4:q | E4:w',
     'C4:q D4:q F4:h | G4:q F4:q E4:h | D4:q E4:q F4:q D4:q | C4:w'];
+  // Chords on the grand staff, with their names for after the puzzle (ChordFables).
+  const chords = ['[E4 G4 C5]:w | [F4 A4 C5]:w || C3:w | F2:w', '[E4 G4 C5]:w | [D4 G4 B4]:w || C3:w | G2:w', '[Eb4 G4 C5]:w | [F4 A4 C5]:w || C3:w | F2:w'];
+  const chordNames = [[['C', 'I'], ['F', 'IV']], [['C', 'I'], ['G', 'V']], [['Cm', 'i'], ['F', 'IV']]];
   const rhythm = ['x:q x:e x:e x:h | x:q r:q x:h', 'x:q x:q x:h | x:q r:q x:h', 'x:q x:e x:e x:h | x:q x:q x:h'];
   const day = (serial, date, choices, answer, extra = {}) => ({
     id: `mt-d-${serial}`, serial, date, difficulty: serial, capstone: false, maxAttempts: choices.length - 1,
@@ -13,7 +16,8 @@
   });
   const bank = {
     game: 'MusicTest',
-    daily: [day(1, '2026-11-23', melody, 0), day(2, '2026-11-24', rhythm, 2, { percussion: true })],
+    daily: [day(1, '2026-11-23', melody, 0), day(2, '2026-11-24', rhythm, 2, { percussion: true }),
+      day(3, '2026-11-25', chords, 1, { names: chordNames, unit: 'chord' })],
     unlimited: [],
   };
   const levelOf = (n) => ((n - 1) % 7) + 1;
@@ -41,6 +45,7 @@
         id: puzzle.id, choices, piece: choices[puzzle.answer], answer: puzzle.answer, play,
         percussion: !!puzzle.percussion, barsPerLine: puzzle.percussion ? 2 : undefined,
         sound: { countIn: true, tempo: 400 }, metronomeToggle: !!puzzle.percussion,
+        labels: puzzle.names, unit: puzzle.unit,
       });
     },
     check: (puzzle, answer) => (answer === puzzle.answer ? { correct: true, mark: 'hit' } : { correct: false, mark: 'miss' }),
