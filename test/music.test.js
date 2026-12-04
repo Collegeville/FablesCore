@@ -177,6 +177,42 @@ test('the audio timeline: intro, a count-in bar, then the notes, with ties joine
   assert.match(silentWav(), /^data:audio\/wav;base64,UklGR/);
 });
 
+// ---- chords and the grand staff (ChordFables)
+test('chords: the text form, the sounding pitches, and a grand staff', () => {
+  const p = piece('[C4 E4 G4]:h [B3 D4 F4 G4]:h | [C4 E4 G4]:w || C3:h G2:h | C3:w');
+  assert.equal(M.encode(p), '[C4 E4 G4]:h [B3 D4 F4 G4]:h | [C4 E4 G4]:w || C3:h G2:h | C3:w');
+  assert.ok(M.isChord(p.bars[0][0]) && !M.isChord(p.bass[0][0]));
+  assert.deepEqual(p.bars[0][1].pitches.map((x) => x.midi), [59, 62, 65, 67]);
+  assert.deepEqual(M.audible(p).slice(0, 4), [[0, 2, 48], [0, 2, 60], [0, 2, 64], [0, 2, 67]]);
+  assert.deepEqual(M.harmonicForm(p).map(([t, , bass, pcs]) => [t, bass, pcs]), [[0, 48, [0, 4, 7]], [2, 43, [2, 5, 7, 11]], [4, 48, [0, 4, 7]]]);
+  assert.match(M.describe(p), /bar 1: chord C E G, half, chord B D F G, half; bass C half, G half/);
+  // A melody is exactly as before: one note at a time, no bass staff.
+  assert.deepEqual(M.audible(piece('C4:q D4:q E4:h')), [[0, 1, 60], [1, 1, 62], [2, 2, 64]]);
+});
+
+test('harmony is judged by bass and pitch classes: an octave doubling is not a different chord', () => {
+  const a = piece('[E4 G4 C5]:w || C3:w');
+  const b = piece('[G4 C5 E5]:w || C3:w'); // the same chord, revoiced above the same bass
+  const c = piece('[E4 G4 C5]:w || E3:w'); // first inversion: a different bass
+  const d = piece('[Eb4 G4 C5]:w || C3:w'); // C minor
+  const checks = M.choiceChecks({ harmony: true });
+  assert.equal(checks.audible({ choices: [a, b] }), 'two choices sound the same');
+  assert.equal(checks.audible({ choices: [a, c, d] }), null);
+  assert.equal(checks.visual({ choices: [a, b] }), null, 'written differently all the same');
+  assert.equal(checks.fair({ choices: [a, b], answer: 0 }), 'a distractor differs only in note lengths a listener cannot pick out');
+  assert.equal(checks.notation({ choices: [piece('[C4 E4 G4]:h. || C3:h.', [3, 4])], answer: 0 }), null);
+  assert.match(checks.notation({ choices: [piece('[C4 E4 G4]:h || C3:w')], answer: 0 }), /bass bar 1|holds/);
+});
+
+test('chords play together, each note softer, so a chord is no louder than a note', () => {
+  const t = timeline(piece('[C4 E4 G4]:w || C3:w', [4, 4], C, 60), { countIn: false });
+  const notes = t.events.filter((e) => e.kind === 'note');
+  assert.equal(notes.length, 4);
+  assert.ok(notes.every((e) => e.at === 0 && e.voices === 4));
+  assert.deepEqual(notes[0].events, [0, 1], 'the chord lights both staves');
+  assert.ok(timeline(piece('C4:w'), { countIn: false }).events.every((e) => e.voices === undefined), 'a single note is as loud as before');
+});
+
 // ---- engraving: snapshots of the SVG for every notation feature the games use. Run with
 // UPDATE_SNAPSHOTS=1 after an intended change, and look at test/music/snapshots/index.html.
 const SNAP = join(__dirname, 'music', 'snapshots');
@@ -192,6 +228,13 @@ const SAMPLES = {
   'rhythm-34-dotted-sixteenths': [piece('x:e. x:s x:q r:q | x:s x:s x:e x:h', [3, 4]), { percussion: true }],
   'rhythm-68-tie-across-bar': [piece('x:q x:e x:e x:e x:e~ | x:e x:e x:e x:q.', [6, 8]), { percussion: true }],
   'rhythm-24-whole-bar-rest': [piece('x:e x:e x:q | r:h', [2, 4]), { percussion: true }],
+  'chord-single': [piece('[D4 F4 A4]:w')],
+  'chords-accidentals-columns': [piece('[C4 E4 G4]:h [C#4 E4 G#4]:h | [Bb3 D4 F4]:h [B3 D#4 F##4]:h')],
+  'chords-seconds': [piece('[F4 G4 B4 D5]:h [G4 B4 C5 E5]:h | [F4 A4 B4 D5]:w')],
+  'grand-staff-labels': [piece('[E4 G4 C5]:w | [F4 A4 C5]:w | [D4 G4 B4]:w | [E4 G4 C5]:w || C3:w | F2:w | G2:w | C3:w'), { annotations: [['C', 'I'], ['F', 'IV'], ['G', 'V'], ['C', 'I']] }],
+  'grand-staff-d-major-34': [piece('[F#4 A4 D5]:h. | [G4 B4 D5]:h. | [A4 C#5 E5]:h. | [F#4 A4 D5]:h. || D3:h. | G2:h. | A2:h. | D3:h.', [3, 4], M.makeKey('D'))],
+  'grand-staff-four-voices': [piece('[G4 E5]:h [A4 F5]:h | [B4 D5]:h [G4 E5]:h || [C3 C4]:h [F3 C4]:h | [G2 D4]:h [C3 C4]:h')],
+  'grand-staff-eb-minor': [piece('[Eb4 Gb4 Bb4]:w | [D4 F4 Ab4 Cb5]:w || Eb3:w | Bb2:w', [4, 4], M.makeKey('Eb', 'minor'))],
 };
 
 test('the engraver draws every notation feature the same way each time (snapshots)', () => {
@@ -199,6 +242,7 @@ test('the engraver draws every notation feature the same way each time (snapshot
   const index = [];
   for (const [name, [p, opts]] of Object.entries(SAMPLES)) {
     for (const bar of p.bars) assert.deepEqual(M.notationProblems(bar, p.time), [], `${name} is standard notation`);
+    for (const bar of p.bass ?? []) assert.deepEqual(M.notationProblems(bar, p.time), [], `${name} bass is standard notation`);
     const svg = renderScore(p, { ...opts, label: M.describe(p, opts) });
     assert.match(svg, /^<svg class="fm-score/);
     assert.ok(!/NaN|undefined/.test(svg), `${name} has no NaN or undefined`);
