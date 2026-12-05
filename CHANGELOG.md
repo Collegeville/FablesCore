@@ -2,6 +2,10 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## 0.13.1
+
+- **A bass you can hear:** in a chord, the bass note was as soft as each note above it, and below G3 the piano voice was mostly a fundamental that phone and laptop speakers cannot play, so the bass of a grand-staff progression could vanish (ChordFables issue #1). Now every note below G3 is louder and brighter, with stronger upper partials the ear rebuilds the pitch from, and under three or more notes the lowest sounds a little louder (`timeline` marks it `bass: true`). Notes at G3 and above sound as before, so EarFables and ClapFables need no change.
+
 ## 0.13.0
 
 - **Chords and the grand staff** (for ChordFables; see [docs/MUSIC.md](docs/MUSIC.md)): a chord is an event with `pitches`, and a piece may have a second `bass` staff. The engraver draws stacked noteheads with one stem, seconds set beside the stem, accidentals in columns so they never collide, the bass clef, and the grand staff joined by a brace. It can label each chord underneath (`annotations`). Playback sounds every note of a chord together, each softer, so a chord is no louder than a note. `harmonicForm` and `choiceChecks({ harmony: true })` judge choices by what a listener hears of harmony: the bass note and the pitch classes above it, so a chord revoiced with octave doublings counts as the same. `pickTheScore` takes `labels` (chord names, shown only after the puzzle is done) and `unit` ("Show each chord as it plays"). Melodies and rhythms draw, sound and compare exactly as before: EarFables and ClapFables need no change.

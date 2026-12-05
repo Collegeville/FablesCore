@@ -213,6 +213,14 @@ test('chords play together, each note softer, so a chord is no louder than a not
   assert.ok(timeline(piece('C4:w'), { countIn: false }).events.every((e) => e.voices === undefined), 'a single note is as loud as before');
 });
 
+test('under a chord, the lowest note is marked as the bass so it is not covered', () => {
+  const t = timeline(piece('[C4 E4 G4]:h [F4 A4 C5]:h || C3:h F2:h', [4, 4], C, 60), { countIn: false });
+  const bass = t.events.filter((e) => e.bass);
+  assert.deepEqual(bass.map((e) => [e.at, e.midi]), [[0, 48], [2, 41]]);
+  assert.ok(timeline(piece('[E4 G4]:w', [4, 4], C, 60), { countIn: false }).events.every((e) => !e.bass), 'two notes have no bass to mark');
+  assert.ok(timeline(piece('C3:w'), { countIn: false }).events.every((e) => !e.bass), 'a single note is not marked');
+});
+
 // ---- engraving: snapshots of the SVG for every notation feature the games use. Run with
 // UPDATE_SNAPSHOTS=1 after an intended change, and look at test/music/snapshots/index.html.
 const SNAP = join(__dirname, 'music', 'snapshots');

@@ -53,7 +53,7 @@ Times and durations are in quarter notes (a dotted quarter is 1.5), always multi
 `createEngine()` gives `unlock()`, `play(piece, { voice, countIn, intro, metronome, tempo, onNote, onEnd })`, `stop()`, `setVolume()` and `plays` (a replay counter).
 
 - **Sounds:** synthesized only, with no sample files: a soft piano-like voice, a woodblock click, a quieter count-in tick.
-- **Chords:** every note of a chord sounds together, each softer, so a chord is no louder than a single note and no voice drowns out the others.
+- **Chords:** every note of a chord sounds together, each softer, so a chord is no louder than a single note and no voice drowns out the others. Under three or more notes the lowest, the bass, sounds a little louder, and every note below G3 is brighter and louder, so a bass line stays clear on phone and laptop speakers.
 - **Timing:** a lookahead scheduler hands the audio clock (`AudioContext.currentTime`) every sound due in the next 120 ms, so a busy page never makes a note late. `timeline(piece, opts)` is the plan it plays, pure and tested.
 - **Unlocking:** the context is created and resumed inside a tap or key press. On iPhone, Web Audio follows the silent switch, so a looping silent `<audio>` element plays too, and the audio session is set to playback where Safari allows it. The player always shows a small hint ("No sound? … check the silent switch"), and it turns bold if the audio context does not start.
 
