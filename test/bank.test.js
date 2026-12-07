@@ -66,3 +66,19 @@ test('a bank can name the Monday its ramp starts', () => {
   assert.equal(F.validateBank({ ...bank, rampFrom: undefined }).ok, false);
   assert.equal(F.validateBank(bank, { ramp: true }).ok, false, 'an explicit ramp still wins');
 });
+
+test('learnMore links are checked, on a puzzle or a part of a day', () => {
+  const link = { text: 'Prefix sum (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Prefix_sum' };
+  const daily = weekOf('2026-11-23');
+  daily[0] = { ...daily[0], learnMore: link };
+  daily[1] = { ...daily[1], parts: [{ id: 'p-a' }, { id: 'p-b', learnMore: [link, link] }] };
+  assert.deepEqual(F.validateBank({ daily, unlimited }), { ok: true, errors: [] });
+  assert.deepEqual(F.learnMoreLinks(daily[0]), [link]);
+  assert.deepEqual(F.learnMoreLinks({}), []);
+  for (const bad of [[], { text: 'x', url: 'http://example.com' }, { url: 'https://example.com' }, [link, { text: 'no url' }]]) {
+    const { errors } = F.validateBank({ daily: [{ ...daily[0], learnMore: bad }, ...daily.slice(1)], unlimited });
+    assert.ok(errors.some((e) => /daily\[0\]: learnMore/.test(e)), JSON.stringify(bad));
+  }
+  const { errors } = F.validateBank({ daily: [daily[0], { ...daily[1], parts: [{ id: 'p-a', learnMore: 'https://example.com' }] }, ...daily.slice(2)], unlimited });
+  assert.ok(errors.some((e) => /parts\[0\]: learnMore/.test(e)));
+});

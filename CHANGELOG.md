@@ -2,6 +2,10 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## 0.14.0
+
+- **Learn more:** a puzzle, or one part of a day, may carry `learnMore`: one link `{ text, url }` or a list of them. After the moral, on the puzzle and on the results screen, the core shows "Learn more:" and the links, each opening in a new tab, so an explanation can point to further reading (ScaleFables issue #30: parallel prefix sums). Links must be https with text; `validateBank` reports any that are not. `Fables.learnMoreLinks(puzzle)` returns the links the core will show. A game without `learnMore` looks exactly as before, so no game needs to change.
+
 ## 0.13.1
 
 - **A bass you can hear:** in a chord, the bass note was as soft as each note above it, and below G3 the piano voice was mostly a fundamental that phone and laptop speakers cannot play, so the bass of a grand-staff progression could vanish (ChordFables issue #1). Now every note below G3 is louder and brighter, with stronger upper partials the ear rebuilds the pitch from, and under three or more notes the lowest sounds a little louder (`timeline` marks it `bass: true`). Notes at G3 and above sound as before, so EarFables and ClapFables need no change.
