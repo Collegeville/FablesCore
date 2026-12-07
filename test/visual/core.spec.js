@@ -149,6 +149,39 @@ test.describe('behavior in the browser', () => {
     await expect(page.locator('.fables-message')).toHaveText(line);
   });
 
+  test('my daily list: today’s results point to the next game on the list, and the last game says the list is done', async ({ page }) => {
+    const list = (games) => page.evaluate((g) => localStorage.setItem('fables:list', JSON.stringify({ v: 1, games: g })), games);
+    const ex = { id: 'examplefables', name: 'ExampleFables', url: 'https://collegeville.github.io/ExampleFables/' };
+    const code = { id: 'codefables', name: 'CodeFables', url: 'https://collegeville.github.io/CodeFables/' };
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // check contrast after the results settle, not mid-animation
+    await open(page);
+    await list([ex, code]);
+    await page.reload();
+    // Before today's puzzle is done: where this game is on the list, and a way to skip it.
+    await expect(page.locator('.fables-list-bar')).toHaveText('Your daily list: game 1 of 2. Skip to CodeFables');
+    await expect(page.getByRole('link', { name: 'Skip to CodeFables' })).toHaveAttribute('href', code.url);
+    await axe(page);
+    await page.getByRole('link', { name: 'Skip to CodeFables' }).evaluate((a) => { a.addEventListener('click', (e) => e.preventDefault()); a.click(); });
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('fables:list')).skipped)).toEqual({ date: '2026-11-23', ids: ['examplefables'] });
+    await choice(page, RIGHT).click();
+    await expect(page.locator('.fables-list-bar')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Next: CodeFables' })).toHaveAttribute('href', code.url);
+    await expect(page.getByRole('link', { name: 'Play more Fables?' })).toHaveCount(0);
+    await axe(page);
+
+    await list([code, ex]);
+    await page.reload();
+    await expect(page.locator('.fables-list-done')).toHaveText('That’s your list for today.');
+    await expect(page.getByRole('link', { name: 'Back to my list' })).toHaveAttribute('href', 'https://collegeville.github.io/games/today/');
+    await axe(page);
+
+    // Off the list, the results screen is as before.
+    await list([code]);
+    await page.reload();
+    await expect(page.getByRole('link', { name: 'Play more Fables?' })).toHaveAttribute('href', 'https://collegeville.github.io/games/');
+    await expect(page.locator('.fables-list-done')).toHaveCount(0);
+  });
+
   test('a miss encourages', async ({ page }) => {
     await open(page);
     for (const i of [0, 1, 2]) await choice(page, i).click();
