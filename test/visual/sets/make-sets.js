@@ -9,7 +9,7 @@
     ...source,
     daily: source.daily.slice(0, 7).map((day, d) => ({
       id: `set-${day.serial}`, serial: day.serial, date: day.date, difficulty: day.difficulty, capstone: day.capstone,
-      parts: [0, 1, 2].map((k) => ({ ...source.unlimited[d * 3 + k], id: `set-${day.serial}${'abc'[k]}`, maxAttempts: limits[k], label: labels[k] })),
+      parts: [0, 1, 2].map((k) => ({ ...source.unlimited[d * 3 + k], id: `set-${day.serial}${'abc'[k]}`, maxAttempts: limits[k], label: labels[k], ...(k === 2 ? { learnMore: [{ text: 'Rules of thumb', url: 'https://example.com/rules' }, { text: 'More rules', url: 'https://example.com/more' }] } : {}) })),
     })),
     unlimited: source.unlimited.slice(30),
   };

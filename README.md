@@ -138,6 +138,7 @@ window.MY_BANK = {
 - **`rampFrom`** (optional, on the bank): the Monday the weekly ramp starts, for a game that added it after launch (DataFables). Earlier days are checked without the ramp rules, by the game and by the site builder.
 - **Unlimited puzzles** have a `concept` and a `level`.
 - Optional fields the core shows: `title`, `explanation` and `moral` (every Fables puzzle ends with a one-line moral).
+- **`learnMore`** (optional, on a puzzle or a part of a day): further reading, one link `{ text, url }` or a list of them. The core shows "Learn more:" and the links after the moral, each opening in a new tab. Each link needs text and an https url.
 
 If any rule is broken, the game refuses to start, shows a short message, and lists every problem in the browser console. `Fables.validateBank(bank)` returns the same list, so a game's bank script can check itself before writing the file.
 

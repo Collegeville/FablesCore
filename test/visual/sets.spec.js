@@ -48,6 +48,7 @@ test('parts unlock in order, each with its own limit, and the day is shared once
   await expect(page.locator('.fables-result')).toHaveClass(/is-lost/);
 
   // Part c: solve it. Now the whole day is shared, one row per part, with the streak.
+  await expect(page.locator('.fables-learn')).toHaveCount(0); // only part c has further reading
   await page.getByRole('button', { name: /^Next: part c, Rule/ }).click();
   await choice(page, await answerOf(page, 2)).click();
   await expect(page.locator('.fables-share-text')).toHaveText(/^ExampleFables #1 v1 · Mon Nov 23 · 2\/3 · Streak 1\n🟥🟩\n🟥🟥\n🟩\n.*\?p=set-1$/);
@@ -56,6 +57,10 @@ test('parts unlock in order, each with its own limit, and the day is shared once
   await expect(page.locator('.fables-message')).toContainText('A fresh set arrives tomorrow.');
   await expect(page.locator('.fables-outcomes li')).toHaveText([/Part a, Find: solved in two tries/, /Part b, Audit: not solved/, /Part c, Rule: solved in one try/]);
   await expect(page.locator('.fables-part-heading')).toHaveText('Part c, Rule'); // whose explanation this is
+  // Part c's further reading follows its moral, on the results screen as on the puzzle.
+  await expect(page.locator('.fables-learn')).toHaveText('Learn more: Rules of thumb, More rules');
+  await expect(page.locator('.fables-moral + .fables-learn')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'Rules of thumb' })).toHaveAttribute('target', '_blank');
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
 
@@ -69,6 +74,8 @@ test('parts unlock in order, each with its own limit, and the day is shared once
   await steps(page).nth(1).click();
   await expect(page.locator('.fables-kicker')).toHaveText(/^#1b v1 · /);
   await expect(page.locator('.fables-result')).toHaveClass(/is-lost/);
+  await steps(page).nth(2).click();
+  await expect(page.locator('.fables-result .fables-moral + .fables-learn')).toHaveText('Learn more: Rules of thumb, More rules');
   await page.getByRole('link', { name: 'See your results' }).click();
   await expect(page.getByRole('heading', { name: 'Nice work, 2 of 3 solved' })).toBeVisible();
 });
