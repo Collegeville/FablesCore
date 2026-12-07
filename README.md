@@ -23,6 +23,7 @@ FablesCore holds everything the games have in common, so it is improved once and
 - **Problem reports:** every finished puzzle and results screen has a quiet "Spotted a problem with this puzzle? Tell us." link to a new issue in the game's repo, prefilled with the game, the puzzle and their versions. `feedbackUrl` is required, with `id`, `name` and `url`; a game missing one refuses to start.
 - **Feedback:** right and wrong answers are announced instantly and unmistakably, with color, an icon and a sentence ("Solved in two tries."), a short animation that respects reduced-motion settings, a screen-reader announcement, and an optional chime that is off by default.
 - **My daily list:** a player chooses some of the Fables, in their own order, on the Games page (`collegeville.github.io/games/#my-list`) and keeps one tab on `collegeville.github.io/games/today/`. That page opens the first game on the list not yet played today; after today's puzzle, the results screen offers **Next: <game>**, and the last game says "That's your list for today." and goes back to the start page, which starts the list again the next day. Until today's puzzle is done, a listed game's Today screen offers **Skip to <game>**; a skipped game counts as done for that day only. The list lives in the browser (`fables:list`), shared by every game because they are all served from one site; nothing is sent anywhere. Games need no code of their own: the core reads the list (`Fables.dailyList`, `playedToday`, `nextInList`, `skipInList`).
+- **New in the Fables family:** when a game joins the family, a player hears about it once, on the next results screen in any Fables game: "New in the Fables family", with the game's name, link and one-line summary. The list comes from the Games page (`games/catalog.json`, on the same site); the first time, every game is known, so nobody is shown the whole family. What a player knows is kept in the browser (`fables:family`); nothing is sent anywhere. A page opened from disk never looks. `newGames: false` in the game settings turns it off.
 - **Results screen:** the end of a game opens its own screen, with congratulations, encouragement or (for a day with some parts solved) something in between, then the score, streak, explanation and moral, a link back to the puzzle, and a **Play more Fables?** link to the Games page. On a player's daily list, today's results offer **Next: <game>** instead (see below).
 - **Sharing:** a spoiler-free emoji grid with the game, puzzle number, date, tries and streak, a Copy button that confirms, the phone's share sheet, and a drawn result picture to save or share.
 - **Weekly schedule:** puzzles climb from level 1 on Monday to level 6 on Saturday, and Sunday is a capstone that mixes the week's ideas.
@@ -56,7 +57,7 @@ These are the steps for a game in the Collegeville organization. Anyone can buil
 4. Write the game's puzzle bank. `example/tools/make-bank.js` shows the pattern: generate puzzles, check that each has exactly one defensible answer, lay out weeks with `Fables.planWeek`, and number them with `Fables.assignSerials`.
 5. Make the icon: edit `icon.json`, then run `node tools/make-icon.js path/to/icon.json` from this repo. See Icons below.
 6. Copy `templates/update-fables-core.yml` to `.github/workflows/update-fables-core.yml` in the game, so it receives core updates as pull requests, and add the game to `registry.json` here.
-7. Add the GitHub topics (below) and the game's entry in the Collegeville site's `_data/games.yml`.
+7. Add the GitHub topics (below) and the game's entry in the Collegeville site's `_data/games.yml`, with `launched` set to the day it goes live: that announces it to players of every other Fables game and adds it to the new games feed.
 
 ### Keeping future puzzles private
 
@@ -98,6 +99,7 @@ Fables.start({
     version: window.MY_BANK.version,                                // set by the site builder; see Versions below
     about: '<h2>Why these puzzles</h2><p>…</p>',                    // optional: an About tab after Help
     gamesUrl: 'https://collegeville.github.io/games/',             // optional: where "Play more Fables?" goes; this is the default
+    newGames: false,                                               // optional: no "New in the Fables family" line (on by default)
     messages: { solved: ['…'], some: ['…'], missed: ['…'] },       // optional: the game's own lines for the results screen
     timeZone: 'America/Chicago',   // optional: when the daily puzzle turns over; default is the player's own day
   },
