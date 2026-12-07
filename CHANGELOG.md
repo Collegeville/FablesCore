@@ -2,6 +2,10 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## 0.15.0
+
+- **My daily list** (issue #49): a player chooses some of the Fables, in their own order, on the Games page, then keeps one tab on `collegeville.github.io/games/today/`, which opens the first game on the list not yet played today. After today's puzzle, a game on the list offers **Next: <game>** (the next one not yet played today) where it showed "Play more Fables?"; the last one says "That's your list for today." with **Back to my list**, which returns to the start page, and that page starts the list again the next day. Until today's puzzle is done, a line at the top of a listed game's Today screen says "Your daily list: game 2 of 4." and offers **Skip to <game>** (or **Skip, back to my list** on the last game); a skipped game counts as done for that day only, so a game with no puzzle that day never holds up the list. A game not on the list, an archive puzzle and Unlimited show the results screen as before. The list is kept in the browser under `fables:list`, which every game can read because they are all served from collegeville.github.io; nothing is sent anywhere. New: `Fables.dailyList`, `playedToday`, `nextInList`, `skipInList` and `LIST_KEY`, and `store.backing`. No game needs to change anything; the Games page side is in collegeville.github.io.
+
 ## 0.14.0
 
 - **Learn more:** a puzzle, or one part of a day, may carry `learnMore`: one link `{ text, url }` or a list of them. After the moral, on the puzzle and on the results screen, the core shows "Learn more:" and the links, each opening in a new tab, so an explanation can point to further reading (ScaleFables issue #30: parallel prefix sums). Links must be https with text; `validateBank` reports any that are not. `Fables.learnMoreLinks(puzzle)` returns the links the core will show. A game without `learnMore` looks exactly as before, so no game needs to change.
