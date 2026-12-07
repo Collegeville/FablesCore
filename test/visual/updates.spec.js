@@ -19,6 +19,10 @@ async function serve(page, site) {
       if (site.none) return route.fulfill({ status: 404, body: '' });
       return route.fulfill({ json: { build: site.build, day: site.day, ...(site.version && { version: site.version }) } });
     }
+    if (path === '/games/catalog.json') {
+      site.catalogReads = (site.catalogReads ?? 0) + 1;
+      return site.catalog ? route.fulfill({ json: site.catalog }) : route.fulfill({ status: 404, body: '' });
+    }
     const file = path === '/' ? 'index.html' : path.slice(1);
     if (file === 'index.html') site.loads++;
     let body;
@@ -136,4 +140,25 @@ test('the header shows the game version, a new one is named when it arrives, and
   await expect(page.locator('.fables-version')).toHaveText(/^Version 2026\.11\.23\.2 /);
   await page.locator('.fables-choice').nth(6).click();
   await expect(page.locator('.fables-share-text')).toContainText('Game version 2026.11.23.2');
+});
+
+// New in the Fables family: the Games page's catalog, on the same site, against what this player knows.
+test('a game added to the family is announced once, on the next results screen', async ({ page }) => {
+  const g = (id, name) => ({ id, name, url: `https://collegeville.github.io/${name}/`, summary: `${name} in one line.`, launched: '2026-11-20' });
+  const site = { build: 'a', day: '2026-11-23', catalog: { v: 1, games: [g('codefables', 'CodeFables'), g('examplefables', 'ExampleFables')] } };
+  await start(page, site);
+  await page.locator('.fables-choice').nth(6).click();
+  await expect(page.locator('.fables-results')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('fables:family'))).toBe(JSON.stringify({ v: 1, known: ['codefables', 'examplefables'] }));
+  await expect(page.locator('.fables-new-games')).toHaveCount(0); // the first time, nothing is new
+
+  site.catalog.games.unshift(g('chordfables', 'ChordFables'));
+  await page.reload();
+  await expect(page.locator('.fables-new-games')).toHaveText('New in the Fables familyChordFables: ChordFables in one line.');
+  await expect(page.locator('.fables-new-games').getByRole('link', { name: 'ChordFables' })).toHaveAttribute('href', 'https://collegeville.github.io/ChordFables/');
+  await expect(page.locator('.fables-new-games + .fables-after')).toHaveCount(1); // just above the buttons
+  await page.reload();
+  await expect(page.locator('.fables-results')).toBeVisible();
+  await page.clock.runFor(1000);
+  await expect(page.locator('.fables-new-games')).toHaveCount(0); // once only
 });
