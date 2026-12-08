@@ -66,11 +66,18 @@ async function checkGame({ repo, coreDir }, { today, latest }) {
   return { repo, problems, notes };
 }
 
+// A site that carries the core (the Collegeville site, for My Fables) has no puzzles to check:
+// only that its copy of the core is the latest.
+async function checkSite({ repo, coreDir }, { latest }) {
+  const v = (await fetchText(repo, `${coreDir}/VERSION`))?.trim();
+  return { repo, problems: v === latest ? [] : [`FablesCore ${v ?? 'unknown'}, latest is ${latest}: merge its update pull request`], notes: ['site: carries FablesCore for My Fables'] };
+}
+
 async function familyCheck(today = Fables.today(new Date(), 'America/Chicago')) {
   const registry = JSON.parse(readFileSync(join(ROOT, 'registry.json'), 'utf8'));
   const latest = readFileSync(join(ROOT, 'fables-core', 'VERSION'), 'utf8').trim();
   const games = registry.games.filter((g) => g.active);
-  return Promise.all(games.map((g) => checkGame(g, { today, latest })));
+  return Promise.all(games.map((g) => (g.kind === 'site' ? checkSite(g, { latest }) : checkGame(g, { today, latest }))));
 }
 
 function report(results, today) {
@@ -83,7 +90,7 @@ function report(results, today) {
   return lines.join('\n');
 }
 
-module.exports = { familyCheck, checkGame, report, RUNWAY_WEEKS, RUNWAY_WARN_WEEKS, UNLIMITED_FLOOR };
+module.exports = { familyCheck, checkGame, checkSite, report, RUNWAY_WEEKS, RUNWAY_WARN_WEEKS, UNLIMITED_FLOOR };
 
 if (require.main === module) {
   const today = Fables.today(new Date(), 'America/Chicago');

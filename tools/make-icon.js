@@ -76,8 +76,9 @@ function check(cfg) {
   if (problems.length) throw new Error(`Icon problems:\n- ${problems.join('\n- ')}`);
 }
 
-// PNG with 4x4 supersampling, so edges stay crisp at 32 px.
-function png(cfg, size) {
+// PNG with 4x4 supersampling, so edges stay crisp at 32 px. `scale` below 1 shrinks the symbol
+// toward the center (for a maskable icon, whose outer edge a phone may crop to a circle).
+function png(cfg, size, scale = 1) {
   const bg = toRgb(cfg.color);
   const shapes = cfg.symbol.map((s) => ({ ...s, rgb: resolveFill(s.fill, cfg), box: bounds(s) }));
   const px = Buffer.alloc(size * size * 3);
@@ -87,8 +88,8 @@ function png(cfg, size) {
       let acc = [0, 0, 0];
       for (let sy = 0; sy < ss; sy++) {
         for (let sx = 0; sx < ss; sx++) {
-          const u = (x + (sx + 0.5) / ss) / size;
-          const v = (y + (sy + 0.5) / ss) / size;
+          const u = 0.5 + ((x + (sx + 0.5) / ss) / size - 0.5) / scale;
+          const v = 0.5 + ((y + (sy + 0.5) / ss) / size - 0.5) / scale;
           let color = bg;
           for (const s of shapes) {
             if (u >= s.box[0] && u <= s.box[2] && v >= s.box[1] && v <= s.box[3] && inside(s, u, v)) color = s.rgb;
@@ -153,6 +154,9 @@ function makeIcon(configPath) {
   for (const [name, size] of [['icon-32.png', 32], ['apple-touch-icon.png', 180], ['icon-192.png', 192], ['icon-512.png', 512]]) {
     writeFileSync(join(out, name), png(cfg, size));
   }
+  // "maskable": true also writes icon-maskable-512.png for an installable web app: the symbol
+  // shrunk into the central circle a phone never crops, on a full square of the color.
+  if (cfg.maskable) writeFileSync(join(out, 'icon-maskable-512.png'), png(cfg, 512, 0.75));
   writeFileSync(join(out, 'alt.txt'), `${cfg.alt}\n`);
   return out;
 }

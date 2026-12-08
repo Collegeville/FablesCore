@@ -1,5 +1,5 @@
 {
-  "about": "Game repos that carry a vendored copy of FablesCore. Each checks weekly for new releases on its own; when the optional FABLES_NOTIFY_TOKEN secret is set, a release also starts the check right away in every game marked active. coreDir is where the game keeps its copy.",
+  "about": "Game repos that carry a vendored copy of FablesCore. Each checks weekly for new releases on its own; when the optional FABLES_NOTIFY_TOKEN secret is set, a release also starts the check right away in every game marked active. coreDir is where the game keeps its copy. An entry with \"kind\": \"site\" is a site that carries the core (collegeville.github.io, for My Fables): it gets the same update pull requests, and the family check only checks its core version.",
   "games": [
     {
       "repo": "Collegeville/CodeFables",
@@ -100,6 +100,12 @@
       "repo": "Collegeville/AngleFables",
       "coreDir": "fables-core",
       "active": true
+    },
+    {
+      "repo": "Collegeville/collegeville.github.io",
+      "coreDir": "assets/fables-core",
+      "active": true,
+      "kind": "site"
     }
   ]
 }

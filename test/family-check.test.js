@@ -45,3 +45,15 @@ test('a short runway above the warning is a note, and Unlimited on demand needs 
   assert.ok(r.notes.some((n) => /under 13 weeks, extend soon/.test(n)));
   assert.ok(r.notes.includes('Unlimited made on demand'));
 });
+
+test('a site entry is checked only for its core version', async () => {
+  const { checkSite } = require('../tools/family-check.js');
+  const realFetch = global.fetch;
+  global.fetch = async (url) => ({ ok: true, text: async () => (url.endsWith('assets/fables-core/VERSION') ? '0.17.0\n' : '') });
+  try {
+    assert.deepEqual((await checkSite({ repo: 'Collegeville/collegeville.github.io', coreDir: 'assets/fables-core' }, { latest: '0.17.0' })).problems, []);
+    assert.match((await checkSite({ repo: 'Collegeville/collegeville.github.io', coreDir: 'assets/fables-core' }, { latest: '0.18.0' })).problems[0], /latest is 0.18.0/);
+  } finally {
+    global.fetch = realFetch;
+  }
+});
