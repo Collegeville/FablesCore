@@ -16,6 +16,13 @@ The shared framework for the Fables games: small daily puzzle games for the skil
 | [ClapFables](https://collegeville.github.io/ClapFables/) | Hear the rhythm, find the score: pick the written rhythm that matches two clapped bars. | Music students and anyone learning to read rhythm |
 | [ChordFables](https://collegeville.github.io/ChordFables/) | Hear the harmony, find the score: pick the score that matches a short chord progression. | Music students and anyone learning harmony |
 | [ResearchFables](https://collegeville.github.io/ResearchFables/) | Is the result, the study, or the citation what it seems? Statistics, study design, sources, and AI's role in research. | Students and researchers in any field |
+| [ChanceFables](https://collegeville.github.io/ChanceFables/) | Is it as likely as it looks? Counting outcomes, "at least one", independence, expected value and Bayes. | Students and anyone who reasons about chance |
+| [LimitFables](https://collegeville.github.io/LimitFables/) | Limits, derivatives and integrals, and the classic slips: the chain rule's missing factor, the forgotten + C, 0/0. | Calculus students and anyone who uses rates and areas |
+| [MatrixFables](https://collegeville.github.io/MatrixFables/) | Products, determinants, rank, inverses and eigenvalues, and why AB isn't BA. | Linear algebra students, scientists and engineers |
+| [LogicFables](https://collegeville.github.io/LogicFables/) | Negations, if-then, counting, sums and the pigeonhole principle. | CS and math students |
+| [BalanceFables](https://collegeville.github.io/BalanceFables/) | Keep both sides balanced: equations, inequalities and expressions, and the mistakes that tip them. | High-school and early-college students, and anyone brushing up |
+| [GraphFables](https://collegeville.github.io/GraphFables/) | Functions, graphs, shifts, inverses, exponentials and logs. | High-school and early-college students |
+| [AngleFables](https://collegeville.github.io/AngleFables/) | Angles, triangles, circles, similarity and the unit circle. | High-school and early-college students |
 
 FablesCore holds everything the games have in common, so it is improved once and every game gets it:
 
