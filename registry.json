@@ -70,6 +70,36 @@
       "repo": "Collegeville/ChanceFables",
       "coreDir": "fables-core",
       "active": true
+    },
+    {
+      "repo": "Collegeville/LimitFables",
+      "coreDir": "fables-core",
+      "active": true
+    },
+    {
+      "repo": "Collegeville/MatrixFables",
+      "coreDir": "fables-core",
+      "active": true
+    },
+    {
+      "repo": "Collegeville/LogicFables",
+      "coreDir": "fables-core",
+      "active": true
+    },
+    {
+      "repo": "Collegeville/BalanceFables",
+      "coreDir": "fables-core",
+      "active": true
+    },
+    {
+      "repo": "Collegeville/GraphFables",
+      "coreDir": "fables-core",
+      "active": true
+    },
+    {
+      "repo": "Collegeville/AngleFables",
+      "coreDir": "fables-core",
+      "active": true
     }
   ]
 }
