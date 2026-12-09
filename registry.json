@@ -126,6 +126,11 @@
       "repo": "Collegeville/EthicsFables",
       "coreDir": "fables-core",
       "active": true
+    },
+    {
+      "repo": "Collegeville/ChartFables",
+      "coreDir": "fables-core",
+      "active": true
     }
   ]
 }
