@@ -138,9 +138,13 @@
       "active": true
     },
     {
+<<<<<<< HEAD
+      "repo": "Collegeville/SecurityFables",
+=======
       "repo": "Collegeville/GitFables",
+>>>>>>> origin/main
       "coreDir": "fables-core",
-      "active": false
+      "active": true
     }
   ]
 }
