@@ -37,6 +37,7 @@ FablesCore holds everything the games have in common, so it is improved once and
 - **A puzzle every day:** once every daily puzzle has been played, the collection plays again, in a new fixed order each time. New puzzles go ahead of repeats.
 - **Staying current:** a page left open picks up a new day or a new release by itself.
 - **Unlimited mode:** extra puzzles on their own numbers (U-1, U-2, …), chosen by concept and level or as a random mix, preferring ones the player hasn't solved. They never touch the daily streak.
+- **Kids:** the robots, read-aloud and big tap-only screens shared by the Young Learners games (CatchFables, TeachFables, FairFables). See [docs/KIDS.md](docs/KIDS.md).
 - **Music:** a music data model, a small notation engraver, a Web Audio player and pick-the-score cards, shared by the listening games (EarFables, ClapFables). See [docs/MUSIC.md](docs/MUSIC.md).
 - **Puzzle identity, difficulty, progress:** permanent IDs and serial numbers checked when a game starts, a difficulty score with a hook for real player data, and streaks and stats saved on the player's device only.
 - **Skills:** Stats shows how often each kind of puzzle (its `concept`) is solved, what is reliable and what needs work, and **Practice it** opens an unplayed past puzzle of the weakest kind (or Unlimited set to that concept).

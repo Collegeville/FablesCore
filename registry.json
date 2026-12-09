@@ -111,6 +111,11 @@
       "repo": "Collegeville/CatchFables",
       "coreDir": "fables-core",
       "active": true
+    },
+    {
+      "repo": "Collegeville/TeachFables",
+      "coreDir": "fables-core",
+      "active": true
     }
   ]
 }
