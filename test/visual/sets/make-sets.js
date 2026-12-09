@@ -42,3 +42,9 @@ if (new URLSearchParams(location.search).get('store') === 'legacy') {
     tagRecord: () => ({ classCode: 'TEST1' }),
   });
 }
+
+// With ?effort=1, the game gives stars for playing (effort: true), as the children's games do.
+if (new URLSearchParams(location.search).get('effort') === '1') {
+  const start = window.Fables.start;
+  window.Fables.start = (options) => start({ ...options, game: { ...options.game, effort: true } });
+}

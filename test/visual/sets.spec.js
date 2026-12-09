@@ -124,3 +124,46 @@ test('a game can keep its own storage through a store adapter, and tag records',
   const record = await page.evaluate(() => JSON.parse(localStorage.getItem('legacy:records'))['set-1a']);
   expect(record).toMatchObject({ set: 'set-1', part: 'a', parts: 3, solved: true, savedBy: 'legacy adapter', classCode: 'TEST1' });
 });
+
+test('stars for playing: no score and no streak, a star for every part, right or wrong', async ({ page }) => {
+  const effortPage = `${PAGE}&effort=1`;
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(effortPage);
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(effortPage);
+  await expect(steps(page)).toHaveCount(3);
+
+  // Part a: a gentle "look again", then the answer, and a star.
+  await choice(page, await wrongOf(page, 0)).click();
+  await expect(page.locator('[aria-live="polite"]')).toHaveText('Let’s look again. 3 tries left.');
+  await choice(page, await answerOf(page, 0)).click();
+  await expect(page.locator('.fables-result .fables-verdict')).toHaveText(/You got it!/);
+  await expect(page.locator('.fables-stars')).toHaveText('⭐ One star for playing.');
+
+  // Part b: missed both tries, and still a friendly finish with a star.
+  await page.getByRole('button', { name: /^Next: part b/ }).click();
+  const wrongB = await wrongOf(page, 1);
+  await choice(page, wrongB).click();
+  await choice(page, (wrongB + 1) % 8 === (await answerOf(page, 1)) ? (wrongB + 2) % 8 : (wrongB + 1) % 8).click();
+  await expect(page.locator('.fables-result')).toHaveClass(/is-played/);
+  await expect(page.locator('.fables-result .fables-verdict')).toHaveText(/Here’s the right answer\./);
+  await expect(page.locator('.fables-stars')).toHaveText('⭐ One star for playing.');
+
+  // Part c, then the results screen: stars, no score, no streak.
+  await page.getByRole('button', { name: /^Next: part c/ }).click();
+  await choice(page, await answerOf(page, 2)).click();
+  await expect(page.getByRole('heading', { name: 'Great playing!' })).toBeVisible();
+  await expect(page.locator('.fables-score')).toHaveText('You earned 3 stars today. You have 3 stars in all.');
+  await expect(page.locator('.fables-streak')).toHaveCount(0);
+  await expect(page.locator('.fables-outcomes li')).toHaveText([/Part a, Find: played/, /Part b, Audit: played/, /Part c, Rule: played/]);
+  await expect(page.locator('.fables-share-text')).toHaveText(/^ExampleFables #1 v1 · Mon Nov 23 · ⭐⭐⭐\n.*\?p=set-1$/);
+  await expect(page.locator('.fables-results')).not.toContainText(/2\/3|solved|Streak/);
+  const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+
+  // Stats shows stars; right answers are folded away for grown-ups.
+  await page.goto(`${effortPage}#stats`);
+  await expect(page.locator('.fables-tile').first()).toHaveText(/3\s*Stars/);
+  await expect(page.locator('details.fables-grown-ups')).not.toHaveAttribute('open', '');
+  await expect(page.getByText('Streak', { exact: true })).toHaveCount(0);
+});

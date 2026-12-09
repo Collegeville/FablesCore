@@ -96,3 +96,9 @@ test('results messages: congratulations, encouragement, or in between, the same 
   assert.equal(at(1, 1, 'x', { solved: ['Ours.'] }).line, 'Ours.');
   assert.ok(F.MESSAGES.missed.includes(at(0, 1, 'x', { solved: ['Ours.'] }).line));
 });
+
+test('stars for playing: a share can be stars only, and a star mark is kept', () => {
+  const text = F.shareText({ game: 'CatchFables', puzzle: daily, track: 'daily', rows: [], score: '⭐⭐⭐', solved: true, url: '' });
+  assert.equal(text, 'CatchFables #12 v1 · Mon Nov 23 · ⭐⭐⭐');
+  assert.deepEqual(F.shareParts({ game: 'G', puzzle: daily, track: 'daily', rows: [['star', 'bogus']], score: '⭐' }).rows, [['star', 'skip']]);
+});
