@@ -150,7 +150,7 @@
     {
       "repo": "Collegeville/CheckFables",
       "coreDir": "fables-core",
-      "active": false
+      "active": true
     }
   ]
 }
