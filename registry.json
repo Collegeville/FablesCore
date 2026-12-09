@@ -135,7 +135,7 @@
     {
       "repo": "Collegeville/FermiFables",
       "coreDir": "fables-core",
-      "active": false
+      "active": true
     }
   ]
 }
