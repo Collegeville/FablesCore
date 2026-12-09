@@ -1408,8 +1408,10 @@
     let preferPick = false;
     const levelChoices = () => provider.levels?.() ?? [];
     const myLevel = () => myLevelOf(store.settings(), levelChoices());
+    let appliedLevel = null; // the level Unlimited was last set to, so a change made by the game is seen
     const applyMyLevel = () => {
-      const start = unlimitedStart({ myLevel: myLevel() });
+      appliedLevel = myLevel();
+      const start = unlimitedStart({ myLevel: appliedLevel });
       preferPick = start.level != null;
       unlimitedFilter = { ...unlimitedFilter, level: start.level };
     };
@@ -1841,6 +1843,11 @@
     }
 
     async function showUnlimited(token) {
+      // A game may set My level itself (CatchFables asks "Who is playing?"): follow it, as the Help picker does.
+      if (myLevel() !== appliedLevel) {
+        applyMyLevel();
+        if (current && current.level !== appliedLevel) { current = null; store.saveState(CURRENT_KEY, null); }
+      }
       if (!current) {
         if (root.history.state?.board) root.history.replaceState(null, ''); // this place now holds a new puzzle
         loading();

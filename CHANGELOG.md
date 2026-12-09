@@ -5,6 +5,7 @@ Every release is a version tag (`v0.1.0`) with a section here. Games record the 
 ## 0.18.0
 
 - **Stars for playing** (`effort: true` in a game's settings), for the Young Learners games, where children earn a star for every puzzle they play, right or wrong, and never see a score or a streak. Wrong tries say "Let’s look again." A finished puzzle says "You got it!" or "Here’s the right answer.", then "⭐ One star for playing." in a friendly gold, never red. The results screen opens with "Great playing!", an encouraging line (`messages.played` to use the game's own), and "You earned 3 stars today. You have 27 stars in all." (stars in all are the player's finished puzzles); each part shows ★ and "played". There is no streak line, and the share is the stars alone (`CatchFables #4 v1 · Thu Dec 17 · ⭐⭐⭐`). Stats shows Stars, Daily puzzles and Extra puzzles; how often answers were right sits under a closed **For grown-ups: right answers**. Help and the Archive talk about stars instead of streaks. New: the `star` share mark (⭐). A game without `effort` looks exactly as before, so no game needs to change.
+- **My level set by the game:** when a game sets `myLevel` itself (CatchFables asks "Who is playing?" on its welcome screen), Unlimited now follows it the next time it opens, as it does for the Help picker; before, the change was seen only after a reload.
 
 ## 0.17.0
 
