@@ -125,7 +125,7 @@
     {
       "repo": "Collegeville/ChartFables",
       "coreDir": "fables-core",
-      "active": false
+      "active": true
     }
   ]
 }
