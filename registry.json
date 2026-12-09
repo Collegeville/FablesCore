@@ -138,11 +138,12 @@
       "active": true
     },
     {
-<<<<<<< HEAD
-      "repo": "Collegeville/SecurityFables",
-=======
       "repo": "Collegeville/GitFables",
->>>>>>> origin/main
+      "coreDir": "fables-core",
+      "active": true
+    },
+    {
+      "repo": "Collegeville/SecurityFables",
       "coreDir": "fables-core",
       "active": true
     }
