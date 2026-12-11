@@ -57,3 +57,21 @@ test('a site entry is checked only for its core version', async () => {
     global.fetch = realFetch;
   }
 });
+
+test('a Lab game skips runway, Unlimited and link previews, but not the rest', async () => {
+  const { checkLab } = require('../tools/family-check.js');
+  const lab = { 'README.md': `# G\n\n${NOTICE}\n`, 'game.js': "feedbackUrl: 'https://x.test/new',", 'fables-core/VERSION': '1.0.0\n' };
+  serve(lab); // no bank daily schedule, no puzzles/README.md, no og tags
+  const ok = await checkLab({ repo: 'C/L', coreDir: 'fables-core' }, { latest: '1.0.0' });
+  assert.deepEqual(ok.problems, []);
+  serve({ 'README.md': '# G', 'game.js': '', 'fables-core/VERSION': '0.9.0' });
+  const bad = (await checkLab({ repo: 'C/L', coreDir: 'fables-core' }, { latest: '1.0.0' })).problems.join('\n');
+  for (const p of [/README has no spoiler notice/, /no feedbackUrl/, /FablesCore 0\.9\.0, latest is 1\.0\.0/]) assert.match(bad, p);
+});
+
+test('the registry marks StepFables as a Lab game', () => {
+  const registry = require('../registry.json');
+  const step = registry.games.find((g) => g.repo === 'Collegeville/StepFables');
+  assert.equal(step?.kind, 'lab');
+  assert.ok(registry.games.every((g) => [undefined, 'site', 'lab'].includes(g.kind)));
+});

@@ -8,6 +8,8 @@
 //   - the spoiler notice in the README and in puzzles/README.md
 //   - link preview tags, and a problem-report link (feedbackUrl)
 //   - the latest FablesCore
+// A Lab game ("kind": "lab") is an invited-tester experiment with no daily schedule: only its
+// spoiler notice, problem-report link and FablesCore are checked (see checkLab).
 // Prints a report; exits 1 if anything needs attention. The Family check workflow runs it every
 // Monday and keeps one issue open in FablesCore while there are problems.
 'use strict';
@@ -19,6 +21,7 @@ const RUNWAY_WEEKS = 13; // the standard
 const RUNWAY_WARN_WEEKS = 8; // below this, it is a problem
 const UNLIMITED_FLOOR = 100;
 const ROOT = join(__dirname, '..');
+const NOTICE = /^> \*\*Spoiler notice:\*\* the puzzles and their answers are open content/m;
 
 async function fetchText(repo, path) {
   const res = await fetch(`https://raw.githubusercontent.com/${repo}/HEAD/${path}`);
@@ -55,9 +58,8 @@ async function checkGame({ repo, coreDir }, { today, latest }) {
     else if (stored < UNLIMITED_FLOOR) problems.push(`Unlimited holds ${stored} stored puzzles, under the floor of ${UNLIMITED_FLOOR}`);
     else notes.push(`Unlimited holds ${stored} stored puzzles`);
   }
-  const notice = /^> \*\*Spoiler notice:\*\* the puzzles and their answers are open content/m;
-  if (!notice.test(readme ?? '')) problems.push('README has no spoiler notice in the family wording');
-  if (!notice.test(puzzlesReadme ?? '')) problems.push('puzzles/README.md has no spoiler notice');
+  if (!NOTICE.test(readme ?? '')) problems.push('README has no spoiler notice in the family wording');
+  if (!NOTICE.test(puzzlesReadme ?? '')) problems.push('puzzles/README.md has no spoiler notice');
   if (!/property="og:title"/.test(page ?? '')) problems.push('index.html has no link preview tags');
   if (/property="og:image"/.test(page ?? '')) problems.push('index.html has og:image, which makes link previews large: remove it');
   if (!/feedbackUrl\s*:/.test(gameJs ?? '')) problems.push('game.js sets no feedbackUrl (problem-report link)');
@@ -73,11 +75,27 @@ async function checkSite({ repo, coreDir }, { latest }) {
   return { repo, problems: v === latest ? [] : [`FablesCore ${v ?? 'unknown'}, latest is ${latest}: merge its update pull request`], notes: ['site: carries FablesCore for My Fables'] };
 }
 
+// A Lab game (docs/LAB.md) has a short fixed set and no daily schedule, so there is no runway or
+// Unlimited floor to meet, and it stays unadvertised, so no link preview tags are expected. It
+// still needs the README spoiler notice, a problem-report link and the latest FablesCore.
+async function checkLab({ repo, coreDir }, { latest }) {
+  const [readme, gameJs, version] = await Promise.all([
+    fetchText(repo, 'README.md'), fetchText(repo, 'game.js'), fetchText(repo, `${coreDir}/VERSION`),
+  ]);
+  const problems = [];
+  if (!NOTICE.test(readme ?? '')) problems.push('README has no spoiler notice in the family wording');
+  if (!/feedbackUrl\s*:/.test(gameJs ?? '')) problems.push('game.js sets no feedbackUrl (problem-report link)');
+  const v = version?.trim();
+  if (v !== latest) problems.push(`FablesCore ${v ?? 'unknown'}, latest is ${latest}: merge its update pull request`);
+  return { repo, problems, notes: ['Lab game: no daily runway or Unlimited floor to check'] };
+}
+
 async function familyCheck(today = Fables.today(new Date(), 'America/Chicago')) {
   const registry = JSON.parse(readFileSync(join(ROOT, 'registry.json'), 'utf8'));
   const latest = readFileSync(join(ROOT, 'fables-core', 'VERSION'), 'utf8').trim();
   const games = registry.games.filter((g) => g.active);
-  return Promise.all(games.map((g) => (g.kind === 'site' ? checkSite(g, { latest }) : checkGame(g, { today, latest }))));
+  const check = { site: checkSite, lab: checkLab };
+  return Promise.all(games.map((g) => (check[g.kind] ?? checkGame)(g, { today, latest })));
 }
 
 function report(results, today) {
@@ -90,7 +108,7 @@ function report(results, today) {
   return lines.join('\n');
 }
 
-module.exports = { familyCheck, checkGame, checkSite, report, RUNWAY_WEEKS, RUNWAY_WARN_WEEKS, UNLIMITED_FLOOR };
+module.exports = { familyCheck, checkGame, checkSite, checkLab, report, RUNWAY_WEEKS, RUNWAY_WARN_WEEKS, UNLIMITED_FLOOR };
 
 if (require.main === module) {
   const today = Fables.today(new Date(), 'America/Chicago');
