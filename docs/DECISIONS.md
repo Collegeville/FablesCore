@@ -45,3 +45,11 @@ Made while building the first version from the Fables family spec (2026-11-23).
 7. **Open pages update themselves.**
 
 Still open, to ask when each game starts: TestFables' on-screen test level names; UDXFables' starting persona cast, stakeholder types, journey stage names and phase 1 artifact types; whether ScaleFables later covers communication between machines; and the names of later rungs above CodeFables.
+
+## Players for the Young Learners games (0.19.0, Mike's spec of 2026-12-10)
+
+1. **Pictures, not names.** A child is a picture on a color, picked with one tap. Young children can't type or spell reliably, and a picture needs no reading; a nickname is optional, for grown-ups to type, and never leaves the device. Pictures are unique on a device, so every button looks different, and every picture has a spoken name for screen readers.
+2. **One shared list.** All the games are served from one site and share one storage, so one list serves every Young Learners game: a child adds themselves once. Progress stays per game and per player.
+3. **The grown-up gate is a speed bump.** A two-second press-and-hold keeps a young child from wandering into removing a sibling; it is not security, and the page says so. A family device has no secrets worth a lock, and a lock would need a password a grown-up might forget.
+4. **A fresh page asks again; a reload doesn't.** The chosen player lasts for the browser tab, so the next child picking up the tablet starts at "Who's playing?" rather than in a sibling's game.
+5. **Switching player reloads the game.** The core is built around one store per page, so a new player means a fresh start under their store, the simplest way to be sure nothing crosses between children.

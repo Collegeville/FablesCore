@@ -32,3 +32,23 @@
 - `FablesKids.checkAgainst((puzzle, d) => rightValue)`: a `check` for `Fables.start` that compares the answer (lists too) at the level played.
 
 Puzzles carry both levels' data as `early` and `big` (a daily puzzle, so siblings can play the same one) or one of them (an Unlimited puzzle, with `level` 1 or 2). Use the core's `effort: true`, `maxAttempts: 2`, `weeklyRamp: false` and `newGames: false` with these games.
+
+## 4. Players (`players.js`)
+
+Families share tablets, so each child has their own place on a device, picked by tapping a picture. No typing, no accounts. Load `kids/players.js` after `fables.js` and before `kit.js`, and make the game's store with it:
+
+```js
+const store = FablesKids.players.store('catchfables'); // this tab's player's store
+const kit = FablesKids.kit({ store, intro, grownUps: 'grown-ups.html' });
+```
+
+- **"Who's playing?"** With `players.js` loaded, `kit.welcome` shows one big round button per player (their picture on their color, with an optional nickname under it) and a last button, **Add a player**. Adding takes three taps: a picture (16 originals), a color (8), a level (Early reader or Big kid). A grown-up may type a nickname, off to the side. A picture can't be used twice on one device, and there can be up to 8 players.
+- **Playing.** The player's picture sits small at the start of the level bar; tapping it goes back to "Who's playing?". The choice lasts for the browser tab (reloading keeps it); a page opened fresh asks again, so the next child doesn't land in a sibling's game.
+- **One list, every game.** The games are all served from collegeville.github.io, so they share one storage. A player added in CatchFables is in TeachFables and FairFables with the same picture, color and level. Stars, finished puzzles and puzzles in progress stay per game and per player. Switching level on the level bar changes that player's level in every game.
+- **Grown-up controls:** `FablesKids.players.manage(element, { gameId, gameName })` on the game's For grown-ups page (and Help) changes a player's picture, color, level or nickname, removes a player ("This removes their stars on this device"), and saves or loads every player's progress for the game at once. They open after pressing and holding a button for two seconds: a speed bump to keep young players out, not a lock, and the page says so.
+- **Storage** (in `fables.js`, as `Fables.kids`, so it needs no document and My Fables sees it): the list is `fables:kids:players` (`[{ id, picture, color, level, nickname?, added }]`, `level` 1 or 2), the last player is `fables:kids:current`, and `fables:kids:schema` numbers the format. `Fables.createStore(game, storage, [], { player })` keeps a player's data under `fables:<game>@<player>:<name>`; without `player`, a store is exactly as before, so the grown-up games are untouched.
+- **Migration, with nothing lost.** `players.store` first calls `Fables.kids.migrate`: a game's single-player data moves under Player 1 (the Fox, on teal, at the level from that game's `myLevel`), or under the first player if another game already made the list. Records merge, so nothing finished is lost, whichever game loads first.
+- **Saving.** A Young Learners game's save (its Help, the grown-up controls, and My Fables) holds the player list and every player's progress. Loading matches a player to the one on this device with the same picture, or adds them; loading twice adds nothing.
+- **Private browsing or blocked storage:** the game works for the visit, and "Who's playing?" says progress won't be kept.
+
+Screenshots of "Who's playing?" with 1, 3 and 8 players, phone and laptop, light and dark, are in `docs/screenshots/`. Tests: `test/players.test.js`.
