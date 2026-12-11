@@ -46,7 +46,7 @@ One panel, opened from the Lab page or from a Lab game's end screen (`FablesLab.
 
 ## The site's catalog
 
-In collegeville.github.io's `_data/games.yml`, a Lab game has `status: lab` and: `names:` (the three name ideas), `name:` (the repository name), `idea:`, `learn:` (what we're trying to learn), `audience:`, `entered:` (the date it entered the Lab), `icon:` and `url:`. The Games page ignores `lab` and `set-aside` entries; the Lab page lists them.
+In collegeville.github.io's `_data/games.yml`, a Lab game has `status: lab` and: `names:` (the three name ideas), `name:` (the repository name), `idea:`, `learn:` (what we're trying to learn), `audience:`, `id:` (its stable id, the one its progress is kept under; the Give feedback panel reads results with it), `entered:` (the date it entered the Lab), `icon:`, `alt:` and `url:`, and `stars: true` for a Young Learners experiment (its results are stars, one line per player). The Games page ignores `lab` and `set-aside` entries; the Lab page lists them.
 
 ## Promoting an experiment
 
@@ -55,6 +55,6 @@ In collegeville.github.io's `_data/games.yml`, a Lab game has `status: lab` and:
 3. Remove `lab: true` (keep the stable `id`), build the full bank with the daily schedule and weekly ramp, and launch on a **Monday** (`LAUNCH_DAY` = `FIRST_MONDAY`), so nothing has to be held.
 4. Add a real icon and set `launched:`, so the new-games feed and alert pick it up.
 5. After the first publish, freeze the first-edition fixture, as for every live game.
-6. Move its Lab card to "Moved to the shelves."
+6. Rename `entered:` to `from_lab:` (same date), so the Lab page lists it under "Moved to the shelves."
 
 **Setting one aside:** archive the repository (read-only, still viewable: **Settings > General > Archive this repository**), set `status: set-aside` with one line in `learned:`, and its card stays on the Lab page under "Tried and set aside."
