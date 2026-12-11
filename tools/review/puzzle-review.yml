@@ -1,0 +1,58 @@
+name: Puzzle review
+
+# Copy this file into a game repo at .github/workflows/puzzle-review.yml.
+#
+# On a pull request that changes puzzles, a blind solver (a model that sees only what the player
+# sees) tries every new or changed puzzle twice, and the flags are posted as a comment. It warns;
+# it never blocks merging. It needs an ANTHROPIC_API_KEY secret (organization or repository);
+# without one, it says so and stops. Details: FablesCore/tools/review/README.md.
+on:
+  pull_request:
+    paths: ['puzzles/**', 'content/**', 'tools/**']
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - id: key
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::No ANTHROPIC_API_KEY secret, so the puzzle review was skipped."; fi
+      - if: steps.key.outputs.ok == 'true'
+        uses: actions/checkout@v5
+        with:
+          path: games/${{ github.event.repository.name }}
+      - if: steps.key.outputs.ok == 'true'
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - if: steps.key.outputs.ok == 'true'
+        uses: actions/checkout@v5
+        with:
+          repository: Collegeville/FablesCore
+          path: FablesCore
+      - if: steps.key.outputs.ok == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - if: steps.key.outputs.ok == 'true'
+        run: cd FablesCore && npm ci && npx playwright install --with-deps chromium
+      - if: steps.key.outputs.ok == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CI: 'true'
+        run: >
+          node FablesCore/tools/review/review.js --root games --games ${{ github.event.repository.name }}
+          --changed-base base --blind-only --max-cost 5 --comment comment.md
+      - if: steps.key.outputs.ok == 'true' && hashFiles('comment.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body-file comment.md
