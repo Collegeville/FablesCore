@@ -42,7 +42,10 @@ function puzzles(game) {
     if (Array.isArray(d.parts)) {
       d.parts.forEach((part, i) => {
         const letter = 'abcdefgh'[i];
-        out.push({ game: game.name, id: part.id ?? `${d.id}${letter}`, track: 'daily', open: { date: d.date, p: d.id, t: letter }, level: d.level, record: { ...record(d), ...record(part) } });
+        // A later part opens only after the earlier ones are finished, so the renderer marks those
+        // as done first, as a player's own progress would.
+        const earlier = d.parts.slice(0, i).map((q, j) => ({ id: q.id ?? `${d.id}${'abcdefgh'[j]}`, part: 'abcdefgh'[j] }));
+        out.push({ game: game.name, id: part.id ?? `${d.id}${letter}`, track: 'daily', open: { date: d.date, p: d.id, t: letter, set: d.id, serial: d.serial, parts: d.parts.length, earlier }, level: d.level, record: { ...record(d), ...record(part) } });
       });
     } else {
       out.push({ game: game.name, id: d.id, track: 'daily', open: { date: d.date, p: d.id }, level: d.level, record: record(d) });

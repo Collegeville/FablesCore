@@ -50,11 +50,12 @@ async function helpText(browser, dir) {
 
 // Render many puzzles of one game, a few pages at a time. Returns a Map from puzzle id to view.
 async function renderGame(browser, dir, items, { concurrency = 4, onProgress } = {}) {
-  const context = await browser.newContext({ viewport: { width: 420, height: 1400 }, deviceScaleFactor: 2 });
   const views = new Map();
   let next = 0;
   let done = 0;
   async function worker() {
+    // Each worker has its own browser profile, so one puzzle's saved progress never reaches another.
+    const context = await browser.newContext({ viewport: { width: 420, height: 1400 }, deviceScaleFactor: 2 });
     const page = await context.newPage();
     while (next < items.length) {
       const item = items[next++];
@@ -62,20 +63,40 @@ async function renderGame(browser, dir, items, { concurrency = 4, onProgress } =
         views.set(item.id, await renderOne(page, dir, item));
       } catch (err) {
         views.set(item.id, { error: String(err.message ?? err).slice(0, 300) });
+        await page.evaluate(() => localStorage.clear()).catch(() => {});
       }
       done += 1;
       onProgress?.(done, items.length);
     }
-    await page.close();
+    await context.close();
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
-  await context.close();
   return views;
 }
 
 async function renderOne(page, dir, item) {
   await page.goto(urlFor(dir, item.open));
   await page.waitForSelector('.fables-puzzle', { timeout: 10000 });
+  if (item.open.earlier?.length) {
+    // A later part of a day: record the earlier parts as finished in the game's own storage
+    // (fables:<game id>:records), then open the day again at this part.
+    await page.evaluate(({ open }) => {
+      const schemaKey = Object.keys(localStorage).find((k) => /^fables:[^:]+:schema$/.test(k));
+      if (!schemaKey) throw new Error('no game storage found');
+      const prefix = schemaKey.slice(0, -'schema'.length);
+      const records = JSON.parse(localStorage.getItem(`${prefix}records`) ?? '{}');
+      for (const e of open.earlier) {
+        records[e.id] = { id: e.id, serial: open.serial, track: 'daily', date: open.date, onTime: true, solved: true, attempts: 1, maxAttempts: 2, at: new Date().toISOString(), set: open.set, part: e.part, parts: open.parts };
+      }
+      localStorage.setItem(`${prefix}records`, JSON.stringify(records));
+    }, { open: item.open });
+    await page.goto(urlFor(dir, item.open));
+    await page.waitForSelector('.fables-puzzle', { timeout: 10000 });
+    const kicker = await page.locator('.fables-kicker').first().innerText().catch(() => '');
+    if (!new RegExp(`\\d${item.open.t}\\b`).test(kicker)) {
+      throw new Error(`opened "${kicker}", not part ${item.open.t}`);
+    }
+  }
   const intro = page.getByRole('button', { name: 'Got it' });
   if (await intro.count()) await intro.first().click().catch(() => {});
   // The kids games open on a "Who is playing?" welcome: choose the first level, as a new player
@@ -90,6 +111,9 @@ async function renderOne(page, dir, item) {
   const title = (await page.locator('.fables-puzzle-head h2').first().innerText({ timeout: 500 }).catch(() => '')).trim();
   const visual = await area.locator(VISUAL).count();
   let image = null;
+  // What the picture shows, as markup: stable from run to run, unlike the screenshot's pixels, so
+  // it (not the picture) goes into the content hash that decides whether a puzzle changed.
+  const visualMarkup = visual > 0 ? await area.locator(VISUAL).evaluateAll((els) => els.map((e) => e.outerHTML).join('')) : '';
   if (visual > 0) {
     const png = await area.screenshot({ animations: 'disabled' });
     image = png.toString('base64');
@@ -118,7 +142,8 @@ async function renderOne(page, dir, item) {
   });
   const text = raw.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   if (!text) throw new Error('the puzzle area rendered empty');
-  return { title, text, image };
+  await page.evaluate(() => localStorage.clear()); // the next puzzle starts as a new player
+  return { title, text, image, visualMarkup };
 }
 
 module.exports = { launch, helpText, renderGame, urlFor };

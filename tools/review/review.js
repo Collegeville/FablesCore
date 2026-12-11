@@ -150,8 +150,9 @@ async function main() {
       if (v.error) { console.log(`  ${p.id}: could not render (${v.error})`); continue; }
       const key = catalog.answerKey(p.record, v.text);
       const notes = catalog.authorNotes(p.record);
-      const view = { game, id: p.id, track: p.track, level: p.level, help, ...v };
-      const contentHash = catalog.hash({ help, title: v.title, text: v.text, image: v.image ? catalog.hash(v.image) : null, key: key.text, notes });
+      const { visualMarkup, ...shown } = v;
+      const view = { game, id: p.id, track: p.track, level: p.level, help, ...shown };
+      const contentHash = catalog.hash({ help, title: v.title, text: v.text, visual: v.visualMarkup ? catalog.hash(v.visualMarkup) : null, key: key.text, notes });
       work.push({ ...p, view, key, notes, contentHash });
     }
   }
