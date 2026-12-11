@@ -48,6 +48,10 @@ One panel, opened from the Lab page or from a Lab game's end screen (`FablesLab.
 
 In collegeville.github.io's `_data/games.yml`, a Lab game has `status: lab` and: `names:` (the three name ideas), `name:` (the repository name), `idea:`, `learn:` (what we're trying to learn), `audience:`, `id:` (its stable id, the one its progress is kept under; the Give feedback panel reads results with it), `entered:` (the date it entered the Lab), `icon:`, `alt:` and `url:`, and `stars: true` for a Young Learners experiment (its results are stars, one line per player). The Games page ignores `lab` and `set-aside` entries; the Lab page lists them.
 
+## Core updates and the family check
+
+Register a Lab game in FablesCore's `registry.json` with `"kind": "lab"`, for example `{ "repo": "Collegeville/StepFables", "coreDir": "fables-core", "active": true, "kind": "lab" }`. A release then opens its update pull request right away, like any game. The weekly family check skips what a Lab game doesn't have, the daily runway, the Unlimited floor and link preview tags, and still checks the README spoiler notice, the problem-report link (`feedbackUrl`) and the FablesCore version.
+
 ## Promoting an experiment
 
 1. Mike picks the name, from the three ideas or a new one.
@@ -55,6 +59,7 @@ In collegeville.github.io's `_data/games.yml`, a Lab game has `status: lab` and:
 3. Remove `lab: true` (keep the stable `id`), build the full bank with the daily schedule and weekly ramp, and launch on a **Monday** (`LAUNCH_DAY` = `FIRST_MONDAY`), so nothing has to be held.
 4. Add a real icon and set `launched:`, so the new-games feed and alert pick it up.
 5. After the first publish, freeze the first-edition fixture, as for every live game.
-6. Rename `entered:` to `from_lab:` (same date), so the Lab page lists it under "Moved to the shelves."
+6. In FablesCore's `registry.json`, remove `"kind": "lab"` from its entry, so the weekly family check holds it to the full standards (runway, Unlimited, link previews).
+7. Rename `entered:` to `from_lab:` (same date), so the Lab page lists it under "Moved to the shelves."
 
 **Setting one aside:** archive the repository (read-only, still viewable: **Settings > General > Archive this repository**), set `status: set-aside` with one line in `learned:`, and its card stays on the Lab page under "Tried and set aside."
