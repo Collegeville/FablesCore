@@ -53,3 +53,12 @@ Still open, to ask when each game starts: TestFables' on-screen test level names
 3. **The grown-up gate is a speed bump.** A two-second press-and-hold keeps a young child from wandering into removing a sibling; it is not security, and the page says so. A family device has no secrets worth a lock, and a lock would need a password a grown-up might forget.
 4. **A fresh page asks again; a reload doesn't.** The chosen player lasts for the browser tab, so the next child picking up the tablet starts at "Who's playing?" rather than in a sibling's game.
 5. **Switching player reloads the game.** The core is built around one store per page, so a new player means a fresh start under their store, the simplest way to be sure nothing crosses between children.
+
+## Fables Lab (0.19.0, Mike's spec of 2026-12-10)
+
+1. **No feedback feature on the site.** Testers send their thoughts themselves, from their own phone or email; the panel only writes the message. The site stays fully static and private: no forms, server, accounts or outside services, and no public page collecting messages from strangers.
+2. **No contact details on the site.** Invited testers already have Mike's number or email; the panel says "Send it to the person who invited you."
+3. **noindex by default.** Lab pages and games stay off search engines, so strangers mostly arrive through Mike's links or the Games page's quiet invitation. A default, not a lock.
+4. **No first-edition fixture.** An experiment must be free to change; progress may reset, and the strip says so. The fixture is frozen at promotion.
+5. **A stable id.** Storage uses an id like `lab-steps` that never changes, so a rename at promotion loses no one's progress.
+6. **The fixed set is a day that is always today.** It reuses the core's parts flow, results screen and sharing, instead of a separate mode.
