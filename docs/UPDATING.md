@@ -30,12 +30,12 @@ The weekly check needs no stored token. FablesCore is public, so any repo can re
 The cost is a wait of up to a week, or one click on **Run workflow**. If you want each release to start the check in every game immediately, add an optional secret to FablesCore:
 
 1. On github.com, go to your profile picture > **Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token**.
-2. Resource owner: **Collegeville**. Repository access: **Only select repositories**, and pick only the game repos listed in `registry.json`.
+2. Resource owner: **Collegeville**. Repository access: **All repositories**. This is how the family's token is set up, so a new game, Lab game or site is covered from the start, and only needs its entry in `registry.json`.
 3. Permissions: **Actions: Read and write**. Nothing else. That lets it start a workflow, but not change code or open pull requests itself.
 4. Set an expiry date, generate it, and copy it.
 5. In FablesCore, go to **Settings > Secrets and variables > Actions > New repository secret**, name it `FABLES_NOTIFY_TOKEN`, and paste.
 
 To check the token, open **Actions > Notify games > Run workflow**: it starts the update check in every game, and each game opens a pull request only if it is behind.
 
-When the token is missing, the release still works and the notify step shows a warning; games fall back to their weekly check. When the token has expired or does not cover a game, the notify step fails and names the game, and the release itself is already done; renew the token and run **Notify games** by hand. An organization-owned GitHub App would avoid expiring tokens, but it is more setup than this family needs now.
+When the token is missing, the release still works and the notify step shows a warning; games fall back to their weekly check. When the token has expired, the notify step fails and names each game, and the release itself is already done; renew the token and run **Notify games** by hand. If it fails for one game only, check that game's entry in `registry.json` and that the repository name is right. An organization-owned GitHub App would avoid expiring tokens, but it is more setup than this family needs now.
 
