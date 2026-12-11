@@ -2,6 +2,12 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## 0.20.0
+
+- **Read-aloud pauses between sentences** (`fables-core/kids/speech.js`): the voice reads one sentence at a time with a short pause after each (450 ms), so a robot's line, the question and each answer no longer run together. Stopping, or starting another reading, ends the old one at once.
+- **Read-aloud says math in words:** `3x + 7 = 67` is "3 x plus 7 equals 67"; the minus sign (−) is "minus" with spaces around it and "negative" attached to its number (`x = −4`); `×` is "times", `÷` "divided by", and brackets get short pauses (`5(x − 3)` is "5 times, x minus 3,"). Before, many voices skipped or mumbled the minus sign. New: `speech.spoken(text)` and `speech.pieces(text)`. See [docs/KIDS.md](docs/KIDS.md) section 2.
+- No game needs to change anything.
+
 ## 0.19.0
 
 - **Players for the Young Learners games** (`fables-core/kids/players.js`, see [docs/KIDS.md](docs/KIDS.md) section 4): a game that loads it opens on **Who's playing?**, with a big picture for each child and **+** to add one in three taps (picture, color, Early reader or Big kid; a grown-up may add a nickname). Each child's progress is kept apart (`fables:<game>@<player>:…`), and the list of children is shared by every Young Learners game (`fables:kids:players`). The chosen player lasts for the tab; tapping the badge in the corner switches, which reloads the game. Grown-up controls (change or remove a player, save or load everyone's progress) open after a two-second press, through `FablesKids.players.manage(container, { gameId, gameName })`. Progress kept before players existed moves to Player 1 (a fox) the first time, with nothing lost. Nothing is sent anywhere. New in the core: `createStore(…, { player })`, `store.player`, `store.forget(ids)` and `Fables.kids`; a whole-game save includes every player. Games that don't load `players.js` are unchanged. To use it, a kids game loads `fables-core/kids/players.js` before `kit.js` and makes its store with `FablesKids.players.store(GAME_ID)`.

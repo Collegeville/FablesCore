@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { ROBOTS } = require('../fables-core/kids/robots.js');
 const { robotSvg, named } = require('../fables-core/kids/robot.js');
-const { speech } = require('../fables-core/kids/speech.js');
+const { speech, makeSpeech } = require('../fables-core/kids/speech.js');
 const { moodOf, levelFor, checkAgainst } = require('../fables-core/kids/kit.js');
 
 test('four robots, each with a name, colors and a chest mark', () => {
@@ -30,6 +30,55 @@ test('read-aloud is quietly off where there is no browser voice', () => {
   assert.equal(speech.can, false);
   assert.equal(speech.say('hello'), false);
   assert.equal(speech.sayIfAllowed('hello'), false);
+});
+
+test('read-aloud says math in words: minus, negative, plus, equals, times, divided by, brackets', () => {
+  const said = (t) => speech.spoken(t);
+  assert.equal(said('3x + 7 = 67'), '3 x plus 7 equals 67');
+  assert.equal(said('x − 8 = 4'), 'x minus 8 equals 4');
+  assert.equal(said('x = −4'), 'x equals negative 4');
+  assert.equal(said('−7x + 1 = 22'), 'negative 7 x plus 1 equals 22');
+  assert.equal(said('Divide both sides by −2'), 'Divide both sides by negative 2');
+  assert.equal(said('That’s a sign slip: to undo − 8, add 8.'), 'That’s a sign slip: to undo minus 8, add 8.');
+  assert.equal(said('5(x − 3) = 55'), '5 times, x minus 3, equals 55');
+  assert.equal(said('Left side: −7 × (−3) + 1 = 22. ✓'), 'Left side: negative 7 times, negative 3, plus 1 equals 22.');
+  assert.equal(said('x ÷ 4 = 5'), 'x divided by 4 equals 5');
+  assert.equal(said('Yes! 4 rows of 3 is 4 × 3 = 12.'), 'Yes! 4 rows of 3 is 4 times 3 equals 12.');
+  // Ordinary words are left alone.
+  assert.equal(said('A step-by-step x-box, for ages 8-12 (or so).'), 'A step-by-step x-box, for ages 8-12 (or so).');
+});
+
+test('read-aloud pauses between sentences, and stopping ends the reading', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const heard = [];
+  let speaking = null;
+  const win = {
+    SpeechSynthesisUtterance: function (text) { this.text = text; },
+    speechSynthesis: { speak: (u) => { heard.push(u.text); speaking = u; }, cancel: () => { speaking = null; } },
+  };
+  const voice = makeSpeech(win);
+  const finish = () => { const u = speaking; speaking = null; u.onend(); };
+  assert.equal(voice.say('Let’s solve x − 8 = 4. The balance is level! Keep it that way.'), true);
+  assert.deepEqual(heard, ['Let’s solve x minus 8 equals 4.']);
+  finish();
+  t.mock.timers.tick(voice.PAUSE_MS - 1);
+  assert.equal(heard.length, 1, 'a pause before the next sentence');
+  t.mock.timers.tick(1);
+  assert.deepEqual(heard.slice(1), ['The balance is level!']);
+  finish();
+  voice.stop();
+  t.mock.timers.tick(voice.PAUSE_MS * 2);
+  assert.equal(heard.length, 2, 'nothing more after stop');
+  // A new reading replaces the old one, and the old one's end doesn't start anything.
+  voice.say('One. Two.');
+  const old = speaking;
+  voice.say('Three. Four.');
+  old.onend();
+  t.mock.timers.tick(voice.PAUSE_MS);
+  assert.deepEqual(heard.slice(2), ['One.', 'Three.']);
+  finish();
+  t.mock.timers.tick(voice.PAUSE_MS);
+  assert.deepEqual(heard.slice(4), ['Four.']);
 });
 
 test('the robot looks thoughtful, then worried after a miss, then proud or happy', () => {
