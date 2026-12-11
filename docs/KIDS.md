@@ -20,6 +20,8 @@
 
 `speech.say(text)` speaks with the browser's own voice (`speechSynthesis`); `sayIfAllowed(text)` speaks only once the child has tapped something this visit, since browsers block sound before that; `playOrSay(src, text)` plays a recording if the file exists (a game's `audio/intro.m4a`) and otherwise speaks; `stop()`; `can` is false where there is no voice. Nothing is recorded or sent anywhere, and no game uses a microphone.
 
+The voice reads a sentence at a time, with a short pause (`speech.PAUSE_MS`, 450 ms) after each, so a screen's lines don't run together. Math is said in words (`speech.spoken(text)`): `3x + 7 = 67` is "3 x plus 7 equals 67", the minus sign (−) is "minus" with spaces around it (`x − 8`) and "negative" attached to its number (`x = −4`), `×` is "times", `÷` "divided by", and brackets after a number or `×` get short pauses (`5(x − 3)` is "5 times, x minus 3,"). Games can write their questions with the real symbols.
+
 ## 3. The screens (`kit.js`, `kids.css`)
 
 `FablesKids.kit({ store, intro, introAudio, grownUps })` returns the screens, bound to the game's store (`Fables.createStore(id)`, passed to `Fables.start` as `store` too):
