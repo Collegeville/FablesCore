@@ -50,7 +50,7 @@ In collegeville.github.io's `_data/games.yml`, a Lab game has `status: lab` and:
 
 ## Core updates and the family check
 
-Register a Lab game in FablesCore's `registry.json` with `"kind": "lab"`, for example `{ "repo": "Collegeville/StepFables", "coreDir": "fables-core", "active": true, "kind": "lab" }`. A release then opens its update pull request right away, like any game (the release token must include the repository). The weekly family check skips what a Lab game doesn't have, the daily runway, the Unlimited floor and link preview tags, and still checks the README spoiler notice, the problem-report link (`feedbackUrl`) and the FablesCore version.
+Register a Lab game in FablesCore's `registry.json` with `"kind": "lab"`, for example `{ "repo": "Collegeville/StepFables", "coreDir": "fables-core", "active": true, "kind": "lab" }`. A release then opens its update pull request right away, like any game. The weekly family check skips what a Lab game doesn't have, the daily runway, the Unlimited floor and link preview tags, and still checks the README spoiler notice, the problem-report link (`feedbackUrl`) and the FablesCore version.
 
 ## Promoting an experiment
 
