@@ -62,11 +62,6 @@
       "active": true
     },
     {
-      "repo": "Collegeville/InsightFables",
-      "coreDir": "fables-core",
-      "active": false
-    },
-    {
       "repo": "Collegeville/ChanceFables",
       "coreDir": "fables-core",
       "active": true
