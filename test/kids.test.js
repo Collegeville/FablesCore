@@ -103,3 +103,25 @@ test('answers are checked at the level played, and can be lists', () => {
   assert.equal(check(p, { lvl: 'big', v: 1 }).correct, false);
   assert.deepEqual(check(p, { lvl: 'big', v: ['up', 'right'] }), { correct: true, mark: 'hit' });
 });
+
+// TeachFables issue #5: left to choose, a browser may read with a different voice each visit, and
+// some blur words ("make" heard as "made"). Read-aloud picks one clear US English voice.
+test('read-aloud chooses one clear US English voice, and never a novelty one', () => {
+  const v = (name, lang = 'en-US', extra = {}) => ({ name, lang, localService: false, default: false, ...extra });
+  const pick = (list) => speech.pickVoice(list)?.name ?? null;
+  assert.equal(pick([]), null);
+  assert.equal(pick([v('Thomas', 'fr-FR'), v('Daniel', 'en-GB')]), null, 'no US English voice: the browser default');
+  assert.equal(pick([v('Zarvox'), v('Bells'), v('Fred')]), 'Fred', 'novelty voices are passed over');
+  assert.equal(pick([v('Fred', 'en-US', { default: true }), v('Samantha')]), 'Samantha', 'a well-known clear voice');
+  assert.equal(pick([v('Samantha'), v('Ava (Enhanced)')]), 'Ava (Enhanced)', 'high quality first');
+  assert.equal(pick([v('Microsoft David'), v('Microsoft Aria Online (Natural) - English (United States)')]), 'Microsoft Aria Online (Natural) - English (United States)');
+  assert.equal(pick([v('Fred'), v('Alex', 'en_US', { localService: true })]), 'Alex', 'on the device, and en_US counts');
+  // say() sets it on every sentence.
+  const heard = [];
+  const win = {
+    SpeechSynthesisUtterance: function (text) { this.text = text; },
+    speechSynthesis: { getVoices: () => [v('Bells'), v('Samantha')], addEventListener() {}, speak: (u) => heard.push(u), cancel() {} },
+  };
+  makeSpeech(win).say('Hello.');
+  assert.equal(heard[0].voice.name, 'Samantha');
+});
