@@ -2,6 +2,12 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## 0.20.1
+
+- **My daily list works with the Young Learners games** (CatchFables issue #7): since 0.19.0 those games keep each child's records under `fables:<game>@<player>:records`, but the list only read `fables:<game>:records`, so a kids game never counted as played. Today kept sending the child back to a game they had finished, and its "Skip" line stayed up. `playedToday` and `nextInList` now take an optional `player` and read that child's records (or, with none given, the device's current child, `fables:kids:current`) as well as the plain ones. Grown-up games are unchanged. **The Games page's own copy of `playedToday` (collegeville.github.io) needs the same change.**
+- **One clear read-aloud voice** (TeachFables issue #5): left to choose, a browser could read with a different voice from one visit to the next, and some blurred words ("make" heard as "made"). Read-aloud now picks one US English voice the same way every time: a high-quality one (Enhanced, Premium, Natural, Neural) first, then a well-known clear one (Samantha, Ava, Google US English, Aria, Jenny), then one on the device, and never a novelty voice (Bells, Zarvox and the like). With no US English voice, the browser's default reads as before. New: `speech.pickVoice(voices)`.
+- No game needs to change anything.
+
 ## 0.20.0
 
 - **Read-aloud pauses between sentences** (`fables-core/kids/speech.js`): the voice reads one sentence at a time with a short pause after each (450 ms), so a robot's line, the question and each answer no longer run together. Stopping, or starting another reading, ends the old one at once.
