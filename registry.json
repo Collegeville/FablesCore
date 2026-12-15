@@ -152,6 +152,12 @@
       "coreDir": "fables-core",
       "active": true,
       "kind": "lab"
+    },
+    {
+      "repo": "Collegeville/HandoffFables",
+      "coreDir": "fables-core",
+      "active": true,
+      "kind": "lab"
     }
   ]
 }
