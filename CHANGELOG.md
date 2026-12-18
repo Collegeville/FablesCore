@@ -2,6 +2,11 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## 0.20.2
+
+- **No choice lights up before you point at it** (VnVFables issue #18): after **Next**, the new part is drawn under a mouse that hasn't moved, and the choice that landed there took the hover highlight, so it could look as if the answer were already marked. Hover highlights, the core's and each game's own, now wait until the mouse really moves after a puzzle is drawn, and never show for touch. Clicks, taps and the keyboard work as before.
+- No game needs to change anything.
+
 ## 0.20.1
 
 - **My daily list works with the Young Learners games** (CatchFables issue #7): since 0.19.0 those games keep each child's records under `fables:<game>@<player>:records`, but the list only read `fables:<game>:records`, so a kids game never counted as played. Today kept sending the child back to a game they had finished, and its "Skip" line stayed up. `playedToday` and `nextInList` now take an optional `player` and read that child's records (or, with none given, the device's current child, `fables:kids:current`) as well as the plain ones. Grown-up games are unchanged. **The Games page's own copy of `playedToday` (collegeville.github.io) needs the same change.**
