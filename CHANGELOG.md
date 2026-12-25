@@ -2,6 +2,11 @@
 
 Every release is a version tag (`v0.1.0`) with a section here. Games record the version they carry in `fables-core/VERSION`. A breaking change, meaning one that needs a game to change its own code, is marked **Breaking** with the steps to follow.
 
+## 0.20.3
+
+- **A drifting mouse no longer lights up a choice** (VnVFables issue #20): 0.20.2 kept hover highlights off after **Next** only until the mouse moved 4 pixels, so a hand resting on a trackpad could still light the choice that happened to be drawn under it, and sometimes that was the answer. Now a choice lights up when the mouse goes to it, never when the choice comes to the mouse: highlights stay off until the mouse has clearly moved (24 pixels) and has left the choice it was resting on. Scrolling a choice under a resting mouse is treated the same way. Clicks, taps and the keyboard work as before.
+- No game needs to change anything.
+
 ## 0.20.2
 
 - **No choice lights up before you point at it** (VnVFables issue #18): after **Next**, the new part is drawn under a mouse that hasn't moved, and the choice that landed there took the hover highlight, so it could look as if the answer were already marked. Hover highlights, the core's and each game's own, now wait until the mouse really moves after a puzzle is drawn, and never show for touch. Clicks, taps and the keyboard work as before.
