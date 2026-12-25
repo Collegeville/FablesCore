@@ -13,6 +13,9 @@ const sizes = { phone: { width: 375, height: 760 }, desktop: { width: 1100, heig
 const choice = (page, i) => page.locator('.fables-choice').nth(i);
 
 async function open(page) {
+  // Play on the puzzle's own day: a month later, the results screen rightly adds its "It’s been a
+  // while since you saved your Fables" line, which the baselines don't have.
+  await page.clock.setFixedTime(new Date('2026-11-23T09:00:00-06:00'));
   await page.goto(PAGE);
   await page.evaluate(() => localStorage.clear());
   await page.goto(PAGE);
