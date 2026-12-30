@@ -1,6 +1,6 @@
 # FablesCore
 
-The shared framework for the Fables games: small daily puzzle games for the skills that matter more as AI changes how software is made. Seven of them keep people sharp at work AI now does quickly, so they can still judge it. UDXFables trains what grows in importance as AI automates the mechanics: user and developer experience, shaped by people working with AI, for the people and AI agents who build and use a product. EarFables, ClapFables and ChordFables train the musician's ear and eye, so people can check the music AI now writes and transcribes. ResearchFables keeps research judgment sharp: whether a result, a study or a citation is what it seems. Twelve games are live, and all of them run on FablesCore:
+The shared framework for the Fables games: small daily puzzle games for the skills that matter more as AI changes how software is made. Many of them keep people sharp at work AI now does quickly, so they can still judge it. UDXFables trains what grows in importance as AI automates the mechanics: user and developer experience, shaped by people working with AI, for the people and AI agents who build and use a product. EarFables, ClapFables and ChordFables train the musician's ear and eye, so people can check the music AI now writes and transcribes. ResearchFables keeps research judgment sharp: whether a result, a study or a citation is what it seems. The mathematics games, from ChanceFables to AngleFables, practice the ideas behind the answers. The professional skills games (ethics, charts, checking AI answers, security and estimation) are for any job, and the Young Learners games help children work well with a helpful robot that is sometimes wrong. Twenty-eight games are live, and all of them run on FablesCore:
 
 | Game | What it asks | For |
 | --- | --- | --- |
@@ -23,6 +23,17 @@ The shared framework for the Fables games: small daily puzzle games for the skil
 | [BalanceFables](https://collegeville.github.io/BalanceFables/) | Keep both sides balanced: equations, inequalities and expressions, and the mistakes that tip them. | High-school and early-college students, and anyone brushing up |
 | [GraphFables](https://collegeville.github.io/GraphFables/) | Functions, graphs, shifts, inverses, exponentials and logs. | High-school and early-college students |
 | [AngleFables](https://collegeville.github.io/AngleFables/) | Angles, triangles, circles, similarity and the unit circle. | High-school and early-college students |
+| [EthicsFables](https://collegeville.github.io/EthicsFables/) | The classic ideas and decisions in the ethics of AI and of professional work. | Professionals and anyone who uses AI at work |
+| [ChartFables](https://collegeville.github.io/ChartFables/) | Is the picture telling the truth about the numbers? Charts, figures, tables and maps. | Anyone who reads or makes charts |
+| [CheckFables](https://collegeville.github.io/CheckFables/) | Is the AI's answer right? Arithmetic, sources, summaries, advice and the confident tone. | Anyone who uses AI for everyday work |
+| [SecurityFables](https://collegeville.github.io/SecurityFables/) | Is it safe, or does it only look safe? Phishing, sign-in, links, updates and real risks. | Everyone, with some questions for developers |
+| [FermiFables](https://collegeville.github.io/FermiFables/) | About how many? Estimate it to the nearest power of ten. | Anyone who wants to sanity-check a number |
+| [GitFables](https://collegeville.github.io/GitFables/) | What does git really do? Read the history and the commands, and pick the result. | Anyone who uses git |
+| [CatchFables](https://collegeville.github.io/CatchFables/) | Catch the robot's mistakes: wrong answers, nonsense and made-up facts. | Children, about 5 to 12 |
+| [TeachFables](https://collegeville.github.io/TeachFables/) | Work with the robot: clear directions, good examples, good questions and patterns. | Children, about 5 to 12 |
+| [FairFables](https://collegeville.github.io/FairFables/) | Be safe, fair and kind with a robot, and honest about its help. | Children, about 5 to 12 |
+
+Two more, [StepFables](https://collegeville.github.io/StepFables/) (solving equations one move at a time) and [HandoffFables](https://collegeville.github.io/HandoffFables/) (directing work given to a person or an AI), are experiments in [Fables Lab](https://collegeville.github.io/lab/). See [docs/LAB.md](docs/LAB.md).
 
 FablesCore holds everything the games have in common, so it is improved once and every game gets it:
 
@@ -38,7 +49,7 @@ FablesCore holds everything the games have in common, so it is improved once and
 - **Staying current:** a page left open picks up a new day or a new release by itself.
 - **Unlimited mode:** extra puzzles on their own numbers (U-1, U-2, …), chosen by concept and level or as a random mix, preferring ones the player hasn't solved. They never touch the daily streak.
 - **Kids:** the robots, read-aloud and big tap-only screens shared by the Young Learners games (CatchFables, TeachFables, FairFables). See [docs/KIDS.md](docs/KIDS.md).
-- **Music:** a music data model, a small notation engraver, a Web Audio player and pick-the-score cards, shared by the listening games (EarFables, ClapFables). See [docs/MUSIC.md](docs/MUSIC.md).
+- **Music:** a music data model, a small notation engraver, a Web Audio player and pick-the-score cards, shared by the listening games (EarFables, ClapFables, ChordFables). See [docs/MUSIC.md](docs/MUSIC.md).
 - **Puzzle identity, difficulty, progress:** permanent IDs and serial numbers checked when a game starts, a difficulty score with a hook for real player data, and streaks and stats saved on the player's device only.
 - **Skills:** Stats shows how often each kind of puzzle (its `concept`) is solved, what is reliable and what needs work, and **Practice it** opens an unplayed past puzzle of the weakest kind (or Unlimited set to that concept).
 - **Difficulty log:** an opt-in log under Help of how many tries each puzzle took, with its difficulty, kept on the device to help tune difficulty scores; the player can download it to share or clear it.
