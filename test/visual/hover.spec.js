@@ -1,5 +1,5 @@
 'use strict';
-// A choice never lights up before the player points at it (VnVFables issue #18). Served over http
+// A choice never lights up before the player points at it (VnVFables issues #18 and #20). Served over http
 // (from disk, through page.route), because a browser keeps style sheets private on file:// pages.
 const { test, expect } = require('@playwright/test');
 const { readFileSync } = require('node:fs');
@@ -25,7 +25,7 @@ const choice = (page, i) => page.locator('.fables-choice').nth(i);
 const border = (page, i) => choice(page, i).evaluate((b) => getComputedStyle(b).borderTopColor);
 const answerOf = (page, k) => page.evaluate((i) => window.EXAMPLE_BANK.daily[0].parts[i].answer, k);
 
-test('a new part drawn under a resting mouse shows no highlight until the mouse moves', async ({ page }) => {
+test('a new part drawn under a resting mouse shows no highlight until the player points', async ({ page }) => {
   await open(page);
   const plain = await border(page, 0);
 
@@ -37,11 +37,14 @@ test('a new part drawn under a resting mouse shows no highlight until the mouse 
   await expect(page.locator('.fables-kicker')).toHaveText(/^#1b v1 · /);
   const under = await page.locator('.fables-choice').evaluateAll((bs, p) => bs.findIndex((b) => b.contains(document.elementFromPoint(p.x, p.y))), { x: spot.x + 20, y: spot.y + 20 });
   expect(under).toBeGreaterThanOrEqual(0);
-  await page.mouse.move(spot.x + 21, spot.y + 20); // the hand settling
-  expect(await border(page, under)).toBe(plain);
+  for (const dx of [1, 6, 12, 18]) { // the hand drifting while the player reads
+    await page.mouse.move(spot.x + 20 + dx, spot.y + 20);
+    expect(await border(page, under), `after drifting ${dx} px`).toBe(plain);
+  }
 
-  // Pointing highlights as before, and clicking answers.
-  await page.mouse.move(spot.x + 32, spot.y + 24);
+  // Going away and coming back is pointing: it highlights as before, and clicking answers.
+  await page.mouse.move(spot.x + 20, spot.y - 60);
+  await page.mouse.move(spot.x + 20, spot.y + 20);
   expect(await border(page, under)).not.toBe(plain);
   await page.mouse.down();
   await page.mouse.up();
@@ -72,4 +75,23 @@ test.describe('touch', () => {
     await expect(page.locator('.fables-pip.hit, .fables-pip.miss')).toHaveCount(1);
     await expect(page.locator('html')).toHaveClass(/fables-still/);
   });
+});
+
+test('a choice scrolled under a resting mouse stays plain until the player points', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 420 });
+  await open(page);
+  await page.addStyleTag({ content: 'main { padding-bottom: 1200px }' });
+  const plain = await border(page, 0);
+  await page.mouse.move(5, 5);
+  await page.mouse.move(60, 200); // a real move, so highlights are on
+  await expect(page.locator('html')).not.toHaveClass(/fables-still/);
+
+  const spot = await choice(page, 0).boundingBox();
+  await page.evaluate((dy) => window.scrollBy(0, dy), spot.y + spot.height / 2 - 200);
+  await expect(page.locator('html')).toHaveClass(/fables-still/);
+  const now = await choice(page, 0).boundingBox();
+  await page.mouse.move(now.x + 20, 200);
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await page.mouse.move(now.x + 26, 202); // drifting
+  expect(await border(page, 0)).toBe(plain);
 });

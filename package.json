@@ -1,6 +1,6 @@
 {
   "name": "fables-core",
-  "version": "0.20.2",
+  "version": "0.20.3",
   "private": true,
   "description": "FablesCore: the shared framework for the Fables games",
   "license": "MIT",
