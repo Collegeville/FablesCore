@@ -1,17 +1,23 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { checkGame } = require('../tools/family-check.js');
+const Fables = require('../fables-core/fables.js');
+const { checkGame, fetchText, runway } = require('../tools/family-check.js');
 
 // A game as its repo would serve it, with what to change per test.
 const NOTICE = "> **Spoiler notice:** the puzzles and their answers are open content, and you're welcome to browse them.";
 function serve(files) {
   global.fetch = async (url) => {
     const path = url.split('/HEAD/')[1];
-    return path in files ? { ok: true, text: async () => files[path] } : { ok: false };
+    return path in files ? { ok: true, text: async () => files[path] } : { ok: false, status: 404 };
   };
 }
-const bank = (lastDate, unlimited) => `window.G_BANK = ${JSON.stringify({ daily: [{ id: 'g-d-0001', serial: 1, date: lastDate }], unlimited: Array.from({ length: unlimited }, (_, i) => ({ id: `g-u-${i}` })) })};`;
+const daysTo = (last) => {
+  const out = [];
+  for (let d = '2026-11-23'; d <= last; d = Fables.addDays(d, 1)) out.push({ id: `g-d-${out.length + 1}`, serial: out.length + 1, date: d });
+  return out;
+};
+const bank = (lastDate, unlimited) => `window.G_BANK = ${JSON.stringify({ daily: daysTo(lastDate), unlimited: Array.from({ length: unlimited }, (_, i) => ({ id: `g-u-${i}` })) })};`;
 const good = {
   'puzzles/bank.js': bank('2027-06-01', 120),
   'README.md': `# G\n\n${NOTICE}\n`,
@@ -74,4 +80,35 @@ test('the registry marks StepFables as a Lab game', () => {
   const step = registry.games.find((g) => g.repo === 'Collegeville/StepFables');
   assert.equal(step?.kind, 'lab');
   assert.ok(registry.games.every((g) => [undefined, 'site', 'lab'].includes(g.kind)));
+});
+
+test('the runway stops at the first gap, so held puzzles do not stretch it', () => {
+  const dates = ['2027-03-05', '2027-03-06', '2027-03-07', '2027-03-22', '2027-03-23'];
+  assert.deepEqual(runway(dates, '2027-03-05'), { through: '2027-03-07', ranOut: false, held: 2 });
+  assert.deepEqual(runway(dates, '2027-03-10'), { through: '2027-03-07', ranOut: true, held: 2 });
+  assert.deepEqual(runway(dates, '2027-04-01'), { through: '2027-03-23', ranOut: true, held: 0 });
+  assert.deepEqual(runway(dates, '2027-01-01'), { through: '2027-03-07', ranOut: false, held: 2 }, 'a game that has not started');
+});
+
+test('a game that has run out of daily puzzles says so', async () => {
+  const r = await run({ ...good, 'puzzles/bank.js': bank('2026-11-28', 120) });
+  assert.match(r.problems.join('\n'), /no new daily puzzle today: the last was 2026-11-28: add weeks now/);
+});
+
+test('a failed download is tried again, and is never reported as a missing file', async () => {
+  const realFetch = global.fetch;
+  let calls = 0;
+  try {
+    global.fetch = async () => (++calls < 3 ? { ok: false, status: 429 } : { ok: true, text: async () => 'hello' });
+    assert.equal(await fetchText('C/G', 'README.md', { wait: 0 }), 'hello');
+    assert.equal(calls, 3);
+    global.fetch = async () => ({ ok: false, status: 503 });
+    await assert.rejects(fetchText('C/G', 'README.md', { wait: 0 }), /could not download README\.md \(HTTP 503\)/);
+    global.fetch = async () => { throw new Error('connection reset'); };
+    await assert.rejects(fetchText('C/G', 'README.md', { wait: 0 }), /connection reset/);
+    global.fetch = async () => ({ ok: false, status: 404 });
+    assert.equal(await fetchText('C/G', 'README.md', { wait: 0 }), null);
+  } finally {
+    global.fetch = realFetch;
+  }
 });
